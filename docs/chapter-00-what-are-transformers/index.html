@@ -1,0 +1,165 @@
+<!doctype html><html lang=en dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-chapter-00-what-are-transformers" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.1"><title data-rh=true>What Are Transformers and Why They Matter | Building a Transformer</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:image content=https://netanel-cs.github.io/gpt4dummies/img/docusaurus-social-card.jpg /><meta data-rh=true name=twitter:image content=https://netanel-cs.github.io/gpt4dummies/img/docusaurus-social-card.jpg /><meta data-rh=true property=og:url content=https://netanel-cs.github.io/gpt4dummies/chapter-00-what-are-transformers /><meta data-rh=true property=og:locale content=en /><meta data-rh=true name=docusaurus_locale content=en /><meta data-rh=true name=docsearch:language content=en /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="What Are Transformers and Why They Matter | Building a Transformer"/><meta data-rh=true name=description content="Chapter 0: What Are Transformers and Why They Matter"/><meta data-rh=true property=og:description content="Chapter 0: What Are Transformers and Why They Matter"/><link data-rh=true rel=icon href=/gpt4dummies/img/favicon.ico /><link data-rh=true rel=canonical href=https://netanel-cs.github.io/gpt4dummies/chapter-00-what-are-transformers /><link data-rh=true rel=alternate href=https://netanel-cs.github.io/gpt4dummies/chapter-00-what-are-transformers hreflang=en /><link data-rh=true rel=alternate href=https://netanel-cs.github.io/gpt4dummies/chapter-00-what-are-transformers hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://netanel-cs.github.io/gpt4dummies/chapter-00-what-are-transformers","name":"What Are Transformers and Why They Matter","position":1}]}</script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css type=text/css integrity=sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV crossorigin=anonymous><link rel=stylesheet href=/gpt4dummies/assets/css/styles.6ae6852e.css /><script src=/gpt4dummies/assets/js/runtime~main.c8f45c93.js defer></script><script src=/gpt4dummies/assets/js/main.29656ce1.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-043")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/gpt4dummies/img/logo.svg /><div role=region aria-label="Skip to main content"><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>Skip to main content</a></div><nav aria-label=Main class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/gpt4dummies/><div class=navbar__logo><img src=/gpt4dummies/img/logo.svg alt=Logo class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/gpt4dummies/img/logo.svg alt=Logo class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Building a Transformer</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/gpt4dummies/>Tutorial</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://github.com/rimomcosta/building-a-transformer target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/gpt4dummies/><span title="Course Home" class=linkLabel_WmDU>Course Home</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/appendix-math-symbols-quick-reference><span title=Preparation class=categoryLinkLabel_W154>Preparation</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/gpt4dummies/chapter-00-what-are-transformers><span title="The Big Picture" class=categoryLinkLabel_W154>The Big Picture</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/gpt4dummies/chapter-00-what-are-transformers><span title="What Are Transformers and Why They Matter" class=linkLabel_WmDU>What Are Transformers and Why They Matter</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/gpt4dummies/chapter-01-the-complete-pipeline><span title="The Complete Pipeline at a Glance" class=linkLabel_WmDU>The Complete Pipeline at a Glance</span></a></ul><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-02-building-our-vocabulary><span title="Input Preparation" class=categoryLinkLabel_W154>Input Preparation</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-06-multi-head-self-attention><span title="The Transformer Block" class=categoryLinkLabel_W154>The Transformer Block</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-11-stacking-transformer-blocks><span title="Building the Full Model" class=categoryLinkLabel_W154>Building the Full Model</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-15-all-the-hyperparameters><span title="Advanced Topics" class=categoryLinkLabel_W154>Advanced Topics</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-19-from-language-model-to-chatgpt><span title="Real-World Applications" class=categoryLinkLabel_W154>Real-World Applications</span></a></div></ul></nav><button type=button title="Collapse sidebar" aria-label="Collapse sidebar" class="button button--secondary button--outline collapseSidebarButton_PEFL"><svg width=20 height=20 aria-hidden=true class=collapseSidebarButtonIcon_kv0_><g fill=#7a7a7a><path d="M9.992 10.023c0 .2-.062.399-.172.547l-4.996 7.492a.982.982 0 01-.828.454H1c-.55 0-1-.453-1-1 0-.2.059-.403.168-.551l4.629-6.942L.168 3.078A.939.939 0 010 2.528c0-.548.45-.997 1-.997h2.996c.352 0 .649.18.828.45L9.82 9.472c.11.148.172.347.172.55zm0 0"/><path d="M19.98 10.023c0 .2-.058.399-.168.547l-4.996 7.492a.987.987 0 01-.828.454h-3c-.547 0-.996-.453-.996-1 0-.2.059-.403.168-.551l4.625-6.942-4.625-6.945a.939.939 0 01-.168-.55 1 1 0 01.996-.997h3c.348 0 .649.18.828.45l4.996 7.492c.11.148.168.347.168.55zm0 0"/></g></svg></button></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/gpt4dummies/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>The Big Picture</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>What Are Transformers and Why They Matter</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>What Are Transformers and Why They Matter</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=chapter-0-what-are-transformers-and-why-they-matter>Chapter 0: What Are Transformers and Why They Matter<a href=#chapter-0-what-are-transformers-and-why-they-matter class=hash-link aria-label="Direct link to Chapter 0: What Are Transformers and Why They Matter" title="Direct link to Chapter 0: What Are Transformers and Why They Matter" translate=no>​</a></h2>
+<p>You've probably used ChatGPT. Maybe you've asked it to write an email, explain a concept, or help debug code. It feels almost magical—you type a question, and it responds with fluent, coherent text that actually makes sense.</p>
+<p>But here's the thing: <strong>there's no magic</strong>. Behind ChatGPT (and Claude, Gemini, LLaMA, and every other modern AI chatbot) sits a single mathematical architecture called a <strong>transformer</strong>. And by the end of this course, you'll understand exactly how it works—from the ground up, with no hand-waving.</p>
+<p>This chapter gives you the big picture before we dive into the details.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=what-is-a-transformer>What Is a Transformer?<a href=#what-is-a-transformer class=hash-link aria-label="Direct link to What Is a Transformer?" title="Direct link to What Is a Transformer?" translate=no>​</a></h3>
+<p>A transformer is a type of <strong>neural network architecture</strong>—a specific blueprint for organizing mathematical operations to process text.</p>
+<p>Think of "architecture" like a building blueprint. Just as buildings can be designed as skyscrapers, bungalows, or mansions, neural networks can follow different blueprints. The transformer is one particular blueprint, and it turns out to be an extraordinarily good one.</p>
+<p><strong>Why the name "Transformer"?</strong> Because it <em>transforms</em> input text through multiple stages of processing. Raw text goes in, gets converted to numbers, those numbers get transformed again and again through layers of computation, and out comes a prediction about what word should come next. Each stage transforms the data into something richer and more useful.</p>
+<p>Today, transformers power:</p>
+<ul>
+<li class=""><strong>ChatGPT, Claude, Gemini</strong> (text generation and conversation)</li>
+<li class=""><strong>DALL-E, Midjourney</strong> (image creation from text)</li>
+<li class=""><strong>Whisper</strong> (speech recognition)</li>
+<li class=""><strong>AlphaFold</strong> (protein structure prediction)</li>
+<li class="">And many more...</li>
+</ul>
+<p>It's the single most successful architecture in modern AI.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=a-brief-history-before-and-after-2017>A Brief History: Before and After 2017<a href=#a-brief-history-before-and-after-2017 class=hash-link aria-label="Direct link to A Brief History: Before and After 2017" title="Direct link to A Brief History: Before and After 2017" translate=no>​</a></h3>
+<p>Before 2017, AI researchers used older architectures for processing text. These older systems had two big problems:</p>
+<ol>
+<li class="">
+<p><strong>They were slow.</strong> They processed words one at a time, like reading a book by looking at one letter through a keyhole. You had to finish processing "The" before you could start on "cat."</p>
+</li>
+<li class="">
+<p><strong>They were forgetful.</strong> By the time they reached the end of a long sentence, they'd already started forgetting the beginning. Imagine reading a full page but only remembering the last few words.</p>
+</li>
+</ol>
+<p><strong>Then came 2017.</strong> Google researchers published a paper called <em>"Attention Is All You Need"</em> that introduced the transformer. It changed everything—and we'll see exactly why in the next section.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-problem-were-solving-predicting-the-next-word>The Problem We're Solving: Predicting the Next Word<a href=#the-problem-were-solving-predicting-the-next-word class=hash-link aria-label="Direct link to The Problem We're Solving: Predicting the Next Word" title="Direct link to The Problem We're Solving: Predicting the Next Word" translate=no>​</a></h3>
+<p>At its core, a transformer solves one simple-sounding problem: <strong>given some words, predict what word comes next.</strong></p>
+<p>Imagine you type "I love" into ChatGPT. How does it know that "pizza" or "coding" are good next words, but "purple" isn't?</p>
+<p>Think of it like playing a guessing game with friends. If someone starts a sentence with "I love," you'd naturally suggest words that make sense—food, activities, people—not random words like "elephant" or "triangle." Your brain has learned from thousands of conversations which words typically follow which other words.</p>
+<p>Transformers learn the same patterns, but from <em>billions</em> of text examples.</p>
+<p>The technical term for this is <strong>autoregressive language modeling</strong>. Don't let the fancy name scare you—it just means:</p>
+<blockquote>
+<p><strong>Predict one word at a time, using everything you've generated so far to decide the next word.</strong></p>
+</blockquote>
+<p>Break it down: "auto" means "self" and "regressive" means "depending on previous values." So autoregressive = <em>depending on its own previous outputs</em>.</p>
+<p>Here's how it works with our running example:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Step<th>The model sees...<th>It predicts...<tbody><tr><td>1<td>"I"<td>→ "love" (most likely next word)<tr><td>2<td>"I love"<td>→ "pizza" (most likely next word)<tr><td>3<td>"I love pizza"<td>→ "because" or "and" or "!"</table>
+<p>Each prediction depends on <em>all</em> the previous words. That's the whole game.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=is-it-just-fancy-autocomplete>Is It Just Fancy Autocomplete?<a href=#is-it-just-fancy-autocomplete class=hash-link aria-label="Direct link to Is It Just Fancy Autocomplete?" title="Direct link to Is It Just Fancy Autocomplete?" translate=no>​</a></h3>
+<p>You might hear someone say: "AI models are just autocomplete with extra power."</p>
+<p>That's partly true, but it misses the most interesting part.</p>
+<p>Yes, the training game is: <strong>given the words so far, guess the next word</strong>. But to get good at that game, memorizing exact sentences isn't enough. The model has to learn something deeper—a kind of internal map of language and ideas.</p>
+<p>Think of it like a giant map where related ideas live near each other:</p>
+<ul>
+<li class=""><strong>ocean</strong>, <strong>water</strong>, <strong>waves</strong>, <strong>deep</strong>, <strong>boat</strong></li>
+<li class=""><strong>blue</strong>, <strong>sky</strong>, <strong>light</strong>, <strong>color</strong>, <strong>clear</strong></li>
+<li class=""><strong>doctor</strong>, <strong>symptom</strong>, <strong>medicine</strong>, <strong>patient</strong>, <strong>hospital</strong></li>
+</ul>
+<p>The model may never have seen "blue ocean" in its training data, but because "blue" and "ocean" live in related neighborhoods on this internal map, it can combine them naturally. This is much more powerful than just memorizing "what word usually comes next."</p>
+<p>This is also why language models can be creative—they combine learned patterns in new ways. But here's an important warning: a new combination can be useful, creative, <em>or completely wrong</em>. The model predicts likely text, not proven truth.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-three-core-innovations>The Three Core Innovations<a href=#the-three-core-innovations class=hash-link aria-label="Direct link to The Three Core Innovations" title="Direct link to The Three Core Innovations" translate=no>​</a></h3>
+<p>What made the transformer so much better than everything before it? Three key ideas:</p>
+<p><strong>1. Self-Attention: Words Talk to Each Other</strong></p>
+<p>Older models processed words in isolation or one at a time. Transformers let every word "look at" every other word simultaneously to understand context.</p>
+<p>Consider the sentence: <em>"The cat slept because it was tired."</em></p>
+<p>What does "it" refer to? You instantly know it means "the cat." Transformers learn to make this same connection through a mechanism called <strong>self-attention</strong>—each word pays attention to the other words around it to figure out what's relevant.</p>
+<p><strong>2. Parallel Processing: Everything at Once</strong></p>
+<p>Older models were like a conveyor belt—you had to wait for word 1 to finish before processing word 2. Transformers process <strong>all words simultaneously</strong>, like having a hundred workers each handling one word at the same time. This makes training dramatically faster on modern hardware.</p>
+<p><strong>3. Stacking Depth: Layers of Understanding</strong></p>
+<p>Transformers stack many identical processing blocks on top of each other. Each layer refines the understanding from the layer below:</p>
+<ul>
+<li class=""><strong>Early layers</strong> learn basic patterns: grammar, word types, simple relationships</li>
+<li class=""><strong>Middle layers</strong> capture meaning: "cat and kitten are related"</li>
+<li class=""><strong>Deep layers</strong> handle complex reasoning: "it probably refers to cat, not mat"</li>
+</ul>
+<p>The more layers you stack, the deeper the understanding.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=what-youll-learn-in-this-course>What You'll Learn in This Course<a href=#what-youll-learn-in-this-course class=hash-link aria-label="Direct link to What You'll Learn in This Course" title="Direct link to What You'll Learn in This Course" translate=no>​</a></h3>
+<p>This course teaches you to build a <strong>decoder-only transformer</strong>—the GPT-style architecture. This is:</p>
+<ul>
+<li class="">The architecture behind ChatGPT, Claude, LLaMA, and most modern large language models</li>
+<li class="">The most common foundation for text generation, chatbots, and code completion</li>
+<li class="">The best starting point because it's the most modern and widely used</li>
+</ul>
+<p>Here's our roadmap:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Part<th>What You'll Learn<tbody><tr><td><strong>Chapters 1–3</strong><td>The big picture, building a vocabulary, and converting text to numbers<tr><td><strong>Chapters 4–5</strong><td>Turning numbers into meaning (embeddings) and teaching word order<tr><td><strong>Chapters 6–7</strong><td>The heart of transformers: how words communicate with each other (attention)<tr><td><strong>Chapters 8–10</strong><td>Processing, stability tricks, and preventing memorization<tr><td><strong>Chapters 11–12</strong><td>Stacking blocks deeper and converting understanding into predictions<tr><td><strong>Chapters 13–14</strong><td>Training the model and using it to generate text<tr><td><strong>Chapters 15–18</strong><td>Hyperparameters, advanced techniques, and how ChatGPT is actually made</table>
+<p>We'll use a single running example throughout: <strong>"I love pizza"</strong>. By following this one phrase through every stage of the transformer, you'll see exactly how raw text becomes a prediction.</p>
+<p>There are other transformer variants (encoder-only like BERT, and encoder-decoder like T5), but we'll cover those in Chapter 19 after you've mastered the fundamentals. Decoder-only is the best starting point.</p>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=chapter-summary>Chapter Summary<a href=#chapter-summary class=hash-link aria-label="Direct link to Chapter Summary" title="Direct link to Chapter Summary" translate=no>​</a></h3>
+<ul>
+<li class="">A <strong>transformer</strong> is a neural network architecture that processes text by transforming it through multiple stages of computation</li>
+<li class="">It was introduced in 2017 and rapidly became the foundation for nearly all modern AI</li>
+<li class="">The core problem it solves is <strong>next-word prediction</strong>: given some text, what word comes next?</li>
+<li class="">This is called <strong>autoregressive language modeling</strong>—each prediction depends on all previous words</li>
+<li class="">Three innovations make it work: <strong>self-attention</strong> (words communicate with each other), <strong>parallel processing</strong> (all words handled at once), and <strong>stacking depth</strong> (layers of increasingly deep understanding)</li>
+<li class="">In this course, we're building a <strong>decoder-only transformer</strong> (the GPT-style architecture) using "I love pizza" as our running example</li>
+</ul>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=whats-next>What's Next?<a href=#whats-next class=hash-link aria-label="Direct link to What's Next?" title="Direct link to What's Next?" translate=no>​</a></h3>
+<p>Before we dive into the individual components, let's take a bird's-eye view of the entire transformer pipeline. In the next chapter, we'll trace "I love pizza" through every stage—from raw text all the way to predicting the next word. Think of it as looking at a map before a road trip: you'll know where we're going before we zoom into each stop along the way.</p>
+<hr/>
+<p><strong>Course navigation:</strong> <a class="" href=/gpt4dummies/appendix-math-symbols-quick-reference>Previous: Math Symbols Quick Reference</a> | <a class="" href=/gpt4dummies/chapter-01-the-complete-pipeline>Next: Chapter 1 - The Complete Pipeline at a Glance</a></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href=/gpt4dummies/appendix-math-symbols-quick-reference><div class=pagination-nav__sublabel>Previous</div><div class=pagination-nav__label>Math Symbols</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/gpt4dummies/chapter-01-the-complete-pipeline><div class=pagination-nav__sublabel>Next</div><div class=pagination-nav__label>The Complete Pipeline at a Glance</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#chapter-0-what-are-transformers-and-why-they-matter class="table-of-contents__link toc-highlight">Chapter 0: What Are Transformers and Why They Matter</a><ul><li><a href=#what-is-a-transformer class="table-of-contents__link toc-highlight">What Is a Transformer?</a><li><a href=#a-brief-history-before-and-after-2017 class="table-of-contents__link toc-highlight">A Brief History: Before and After 2017</a><li><a href=#the-problem-were-solving-predicting-the-next-word class="table-of-contents__link toc-highlight">The Problem We're Solving: Predicting the Next Word</a><li><a href=#is-it-just-fancy-autocomplete class="table-of-contents__link toc-highlight">Is It Just Fancy Autocomplete?</a><li><a href=#the-three-core-innovations class="table-of-contents__link toc-highlight">The Three Core Innovations</a><li><a href=#what-youll-learn-in-this-course class="table-of-contents__link toc-highlight">What You'll Learn in This Course</a><li><a href=#chapter-summary class="table-of-contents__link toc-highlight">Chapter Summary</a><li><a href=#whats-next class="table-of-contents__link toc-highlight">What's Next?</a></ul></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Course</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-00-what-are-transformers>What Are Transformers?</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-01-the-complete-pipeline>The Complete Pipeline</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-18-putting-it-all-together>Putting It All Together</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Reference</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/gpt4dummies/appendix-math-symbols-quick-reference>Math Symbols</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-21-quick-quizzes>Quick Quizzes</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-22-going-further>Going Further</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>More</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://github.com/rimomcosta/building-a-transformer target=_blank rel="noopener noreferrer" class=footer__link-item>GitHub<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>Copyright © 2026 Rimom Costa & Netanel Cohen Solal. Built with Docusaurus.</div></div></div></footer></div></body>

@@ -1,0 +1,409 @@
+<!doctype html><html lang=en dir=ltr class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-chapter-20-three-transformer-architectures" data-has-hydrated=false><head><meta charset=UTF-8><meta name=generator content="Docusaurus v3.10.1"><title data-rh=true>The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder) | Building a Transformer</title><meta data-rh=true name=viewport content="width=device-width, initial-scale=1.0"/><meta data-rh=true name=twitter:card content=summary_large_image /><meta data-rh=true property=og:image content=https://netanel-cs.github.io/gpt4dummies/img/docusaurus-social-card.jpg /><meta data-rh=true name=twitter:image content=https://netanel-cs.github.io/gpt4dummies/img/docusaurus-social-card.jpg /><meta data-rh=true property=og:url content=https://netanel-cs.github.io/gpt4dummies/chapter-20-three-transformer-architectures /><meta data-rh=true property=og:locale content=en /><meta data-rh=true name=docusaurus_locale content=en /><meta data-rh=true name=docsearch:language content=en /><meta data-rh=true name=docusaurus_version content=current /><meta data-rh=true name=docusaurus_tag content=docs-default-current /><meta data-rh=true name=docsearch:version content=current /><meta data-rh=true name=docsearch:docusaurus_tag content=docs-default-current /><meta data-rh=true property=og:title content="The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder) | Building a Transformer"/><meta data-rh=true name=description content="Chapter 20: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)"/><meta data-rh=true property=og:description content="Chapter 20: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)"/><link data-rh=true rel=icon href=/gpt4dummies/img/favicon.ico /><link data-rh=true rel=canonical href=https://netanel-cs.github.io/gpt4dummies/chapter-20-three-transformer-architectures /><link data-rh=true rel=alternate href=https://netanel-cs.github.io/gpt4dummies/chapter-20-three-transformer-architectures hreflang=en /><link data-rh=true rel=alternate href=https://netanel-cs.github.io/gpt4dummies/chapter-20-three-transformer-architectures hreflang=x-default /><script data-rh=true type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://netanel-cs.github.io/gpt4dummies/chapter-20-three-transformer-architectures","name":"The Three Transformer Architectures","position":1}]}</script><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css type=text/css integrity=sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV crossorigin=anonymous><link rel=stylesheet href=/gpt4dummies/assets/css/styles.6ae6852e.css /><script src=/gpt4dummies/assets/js/runtime~main.c8f45c93.js defer></script><script src=/gpt4dummies/assets/js/main.29656ce1.js defer></script></head><body><svg style="display: none;"><defs>
+<symbol id=theme-svg-external-link viewBox="0 0 24 24"><path fill=currentColor d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme-043")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{for(var[t,e]of new URLSearchParams(window.location.search).entries())if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id=__docusaurus><link rel=preload as=image href=/gpt4dummies/img/logo.svg /><div role=region aria-label="Skip to main content"><a class=skipToContent_fXgn href=#__docusaurus_skipToContent_fallback>Skip to main content</a></div><nav aria-label=Main class="theme-layout-navbar navbar navbar--fixed-top"><div class=navbar__inner><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded=false class="navbar__toggle clean-btn" type=button><svg width=30 height=30 viewBox="0 0 30 30" aria-hidden=true><path stroke=currentColor stroke-linecap=round stroke-miterlimit=10 stroke-width=2 d="M4 7h22M4 15h22M4 23h22"/></svg></button><a class=navbar__brand href=/gpt4dummies/><div class=navbar__logo><img src=/gpt4dummies/img/logo.svg alt=Logo class="themedComponent_mlkZ themedComponent--light_NVdE"/><img src=/gpt4dummies/img/logo.svg alt=Logo class="themedComponent_mlkZ themedComponent--dark_xIcU"/></div><b class="navbar__title text--truncate">Building a Transformer</b></a><a aria-current=page class="navbar__item navbar__link navbar__link--active" href=/gpt4dummies/>Tutorial</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href=https://github.com/rimomcosta/building-a-transformer target=_blank rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type=button disabled title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill=currentColor d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill=currentColor d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></svg><svg viewBox="0 0 24 24" width=24 height=24 aria-hidden=true class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill=currentColor d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"/></svg></button></div><div class=navbarSearchContainer_Bca1></div></div></div><div role=presentation class=navbar-sidebar__backdrop></div></nav><div id=__docusaurus_skipToContent_fallback class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class=docsWrapper_hBAB><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type=button></button><div class=docRoot_UBD9><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class=sidebarViewport_aRkj><div class=sidebar_njMd><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class=menu__link href=/gpt4dummies/><span title="Course Home" class=linkLabel_WmDU>Course Home</span></a><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/appendix-math-symbols-quick-reference><span title=Preparation class=categoryLinkLabel_W154>Preparation</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-00-what-are-transformers><span title="The Big Picture" class=categoryLinkLabel_W154>The Big Picture</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-02-building-our-vocabulary><span title="Input Preparation" class=categoryLinkLabel_W154>Input Preparation</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-06-multi-head-self-attention><span title="The Transformer Block" class=categoryLinkLabel_W154>The Transformer Block</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-11-stacking-transformer-blocks><span title="Building the Full Model" class=categoryLinkLabel_W154>Building the Full Model</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role=button aria-expanded=false href=/gpt4dummies/chapter-15-all-the-hyperparameters><span title="Advanced Topics" class=categoryLinkLabel_W154>Advanced Topics</span></a></div><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class=menu__list-item-collapsible><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role=button aria-expanded=true href=/gpt4dummies/chapter-19-from-language-model-to-chatgpt><span title="Real-World Applications" class=categoryLinkLabel_W154>Real-World Applications</span></a></div><ul class=menu__list><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/gpt4dummies/chapter-19-from-language-model-to-chatgpt><span title="From Language Model to ChatGPT" class=linkLabel_WmDU>From Language Model to ChatGPT</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current=page tabindex=0 href=/gpt4dummies/chapter-20-three-transformer-architectures><span title="The Three Transformer Architectures" class=linkLabel_WmDU>The Three Transformer Architectures</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/gpt4dummies/chapter-21-quick-quizzes><span title="Quick Quizzes" class=linkLabel_WmDU>Quick Quizzes</span></a><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class=menu__link tabindex=0 href=/gpt4dummies/chapter-22-going-further><span title="Going Further" class=linkLabel_WmDU>Going Further</span></a></ul></ul></nav><button type=button title="Collapse sidebar" aria-label="Collapse sidebar" class="button button--secondary button--outline collapseSidebarButton_PEFL"><svg width=20 height=20 aria-hidden=true class=collapseSidebarButtonIcon_kv0_><g fill=#7a7a7a><path d="M9.992 10.023c0 .2-.062.399-.172.547l-4.996 7.492a.982.982 0 01-.828.454H1c-.55 0-1-.453-1-1 0-.2.059-.403.168-.551l4.629-6.942L.168 3.078A.939.939 0 010 2.528c0-.548.45-.997 1-.997h2.996c.352 0 .649.18.828.45L9.82 9.472c.11.148.172.347.172.55zm0 0"/><path d="M19.98 10.023c0 .2-.058.399-.168.547l-4.996 7.492a.987.987 0 01-.828.454h-3c-.547 0-.996-.453-.996-1 0-.2.059-.403.168-.551l4.625-6.942-4.625-6.945a.939.939 0 01-.168-.55 1 1 0 01.996-.997h3c.348 0 .649.18.828.45l4.996 7.492c.11.148.168.347.168.55zm0 0"/></g></svg></button></div></div></aside><main class=docMainContainer_TBSr><div class="container padding-top--md padding-bottom--lg"><div class=row><div class="col docItemCol_VOVn"><div class=docItemContainer_Djhp><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label=Breadcrumbs><ul class=breadcrumbs><li class=breadcrumbs__item><a aria-label="Home page" class=breadcrumbs__link href=/gpt4dummies/><svg viewBox="0 0 24 24" class=breadcrumbHomeIcon_YNFT><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill=currentColor /></svg></a><li class=breadcrumbs__item><span class=breadcrumbs__link>Real-World Applications</span><li class="breadcrumbs__item breadcrumbs__item--active"><span class=breadcrumbs__link>The Three Transformer Architectures</span></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type=button class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)</h1></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=chapter-20-the-three-transformer-architectures-decoder-encoder-encoder-decoder>Chapter 20: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)<a href=#chapter-20-the-three-transformer-architectures-decoder-encoder-encoder-decoder class=hash-link aria-label="Direct link to Chapter 20: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)" title="Direct link to Chapter 20: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)" translate=no>​</a></h2>
+<p>So far we've taught you one specific type of transformer—the decoder-only architecture used by GPT. But the transformer family actually comes in three flavors, each designed for different tasks. This chapter maps what you already know onto the full landscape so you can navigate conversations about BERT, T5, and other architectures with confidence.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=what-youll-learn>What You'll Learn<a href=#what-youll-learn class=hash-link aria-label="Direct link to What You'll Learn" title="Direct link to What You'll Learn" translate=no>​</a></h3>
+<p>By the end of this chapter, you'll understand:</p>
+<ul>
+<li class="">The <strong>three transformer architectures</strong>: encoder-only, decoder-only, and encoder-decoder</li>
+<li class="">How each architecture uses attention differently (bidirectional vs causal)</li>
+<li class="">Which architecture to choose for which task (generation, classification, translation)</li>
+<li class="">Why <strong>decoder-only (GPT-style) became dominant</strong> in modern LLMs</li>
+<li class="">What <strong>cross-attention</strong> is and how it works in encoder-decoder models</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=building-on-previous-chapters>Building on Previous Chapters<a href=#building-on-previous-chapters class=hash-link aria-label="Direct link to Building on Previous Chapters" title="Direct link to Building on Previous Chapters" translate=no>​</a></h3>
+<p>Everything you learned in Chapters 1-18 is the <strong>decoder-only</strong> architecture. This chapter extends your knowledge by showing two additional variants—and you'll discover that about 80% of what you already know applies to all three!</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-critical-question-what-exactly-did-we-build>The Critical Question: What Exactly Did We Build?<a href=#the-critical-question-what-exactly-did-we-build class=hash-link aria-label="Direct link to The Critical Question: What Exactly Did We Build?" title="Direct link to The Critical Question: What Exactly Did We Build?" translate=no>​</a></h3>
+<p><strong>Here's something important we haven't told you yet:</strong> The transformer architecture actually comes in <strong>THREE different flavors</strong>, and we've been teaching you ONE specific type!</p>
+<p><strong>You might be wondering:</strong> "Wait, I learned about THE transformer. Isn't there just one?"</p>
+<p><strong>Answer:</strong> No! The original paper "Attention Is All You Need" introduced an <strong>encoder-decoder</strong> architecture, but modern transformers come in three main types:</p>
+<ol>
+<li class=""><strong>Encoder-only</strong> (like BERT)</li>
+<li class=""><strong>Decoder-only</strong> (like GPT) ← <strong>This is what we taught you!</strong></li>
+<li class=""><strong>Encoder-Decoder</strong> (like T5, the original)</li>
+</ol>
+<p><strong>This is like learning to drive:</strong> We taught you to drive an automatic car (decoder-only). But there are also manual transmission cars (encoder-only) and hybrid cars (encoder-decoder). The basic principles are the same (steering, gas, brake), but they work differently for different purposes!</p>
+<p>Let's understand all three so you're not confused when you hear about BERT or T5!</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-1-understanding-the-three-architectures>Part 1: Understanding the Three Architectures<a href=#part-1-understanding-the-three-architectures class=hash-link aria-label="Direct link to Part 1: Understanding the Three Architectures" title="Direct link to Part 1: Understanding the Three Architectures" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-restaurant-analogy-three-different-restaurant-types>The Restaurant Analogy (Three Different Restaurant Types)<a href=#the-restaurant-analogy-three-different-restaurant-types class=hash-link aria-label="Direct link to The Restaurant Analogy (Three Different Restaurant Types)" title="Direct link to The Restaurant Analogy (Three Different Restaurant Types)" translate=no>​</a></h3>
+<p><strong>1. The Buffet Restaurant (Encoder-Only): BERT</strong></p>
+<p><strong>How it works:</strong></p>
+<ul>
+<li class="">You see ALL the food at once (entire sentence visible)</li>
+<li class="">You can look at any dish to understand the full menu (bidirectional attention)</li>
+<li class="">Goal: Understand what's available, classify it, answer questions about it</li>
+<li class="">But you CAN'T create new dishes (no generation)</li>
+</ul>
+<p><strong>Example tasks:</strong></p>
+<ul>
+<li class="">"Is this sentence positive or negative?" (sentiment analysis)</li>
+<li class="">"What entities are in this text?" (named entity recognition)</li>
+<li class="">"What's the answer to this question based on this paragraph?" (question answering)</li>
+</ul>
+<p><strong>In BERT:</strong> The model sees "The cat sat on the ___" and can look at BOTH "The cat sat on the" (before) AND "mat" (after) to understand the whole sentence!</p>
+<hr/>
+<p><strong>2. The Chef Creating a Recipe (Decoder-Only): GPT</strong> ← <strong>YOU LEARNED THIS!</strong></p>
+<p><strong>How it works:</strong></p>
+<ul>
+<li class="">Start with ingredients you have (input prompt)</li>
+<li class="">Add one ingredient at a time (generate one token at a time)</li>
+<li class="">Each new ingredient can only use what you've ALREADY added (causal masking)</li>
+<li class="">Can't see future ingredients (no peeking ahead!)</li>
+<li class="">Goal: Create something new step-by-step</li>
+</ul>
+<p><strong>Example tasks:</strong></p>
+<ul>
+<li class="">"Complete this story: 'Once upon a time...'" (text generation)</li>
+<li class="">"Continue this code: 'def calculate...'" (code completion)</li>
+<li class="">"Chat with me!" (conversational AI)</li>
+</ul>
+<p><strong>In GPT:</strong> When predicting after "I love", the model can ONLY see "I love" (not future words). It generates "pizza", then generates the next word seeing "I love pizza", and so on!</p>
+<p><strong>This is what we taught you!</strong> Everything in Chapters 1-18 is the decoder-only architecture!</p>
+<hr/>
+<p><strong>3. The Translator Restaurant (Encoder-Decoder): T5, Original Transformer</strong></p>
+<p><strong>How it works:</strong></p>
+<ul>
+<li class=""><strong>Encoder side:</strong> Read the entire input (like reading a menu in French)</li>
+<li class="">Understand it fully (bidirectional attention, can see all words)</li>
+<li class="">Create a rich representation</li>
+<li class=""><strong>Decoder side:</strong> Generate output one word at a time (translate to English)</li>
+<li class="">Decoder can attend to the full encoded input</li>
+<li class="">But generates autoregressively (one word at a time)</li>
+</ul>
+<p><strong>Example tasks:</strong></p>
+<ul>
+<li class="">"Translate this English sentence to French" (translation)</li>
+<li class="">"Summarize this long article" (summarization)</li>
+<li class="">"Convert this text to a question" (text-to-text transformations)</li>
+</ul>
+<p><strong>In T5:</strong></p>
+<ul>
+<li class="">Encoder reads: "I love pizza" (full sentence, bidirectional)</li>
+<li class="">Encoder creates rich representation: [encoded understanding]</li>
+<li class="">Decoder generates: "J'" → "aime" → "la" → "pizza" (French translation, one word at a time)</li>
+</ul>
+<hr/>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=visual-comparison>Visual Comparison<a href=#visual-comparison class=hash-link aria-label="Direct link to Visual Comparison" title="Direct link to Visual Comparison" translate=no>​</a></h3>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">ENCODER-ONLY (BERT-style)</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Reads the full input at once</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Attention direction: both left and right</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Best mental model: a reader</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Typical output: classification, extraction, search/retrieval features</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain" style=display:inline-block></span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">DECODER-ONLY (GPT-style)</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Reads only what has already been generated</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Attention direction: left-to-right with causal masking</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Best mental model: a writer</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Typical output: the next token, then the next token, then the next...</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain" style=display:inline-block></span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">ENCODER-DECODER (T5-style)</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Encoder reads the full source input; decoder writes the target output step by step</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Attention direction: encoder is bidirectional, decoder is causal, decoder also cross-attends to encoder</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Best mental model: a translator</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Typical output: translated, summarized, or transformed text</span><br/></div></code></pre></div></div>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-2-key-differences-explained>Part 2: Key Differences Explained<a href=#part-2-key-differences-explained class=hash-link aria-label="Direct link to Part 2: Key Differences Explained" title="Direct link to Part 2: Key Differences Explained" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=difference-1-attention-direction>Difference 1: Attention Direction<a href=#difference-1-attention-direction class=hash-link aria-label="Direct link to Difference 1: Attention Direction" title="Direct link to Difference 1: Attention Direction" translate=no>​</a></h3>
+<p><strong>Encoder (bidirectional):</strong> Like reading a completed sentence</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">"The cat sat on the mat"</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Each word can attend to ALL other words (before and after)</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">"sat" can look at "The" (before) AND "mat" (after)</span><br/></div></code></pre></div></div>
+<p><strong>Decoder (causal/autoregressive):</strong> Like writing a sentence</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">"The cat sat on the ___"</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Each word can ONLY attend to previous words</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">"sat" can look at "The" and "cat" (before) but NOT "mat" (future)</span><br/></div></code></pre></div></div>
+<p><strong>The mask difference:</strong></p>
+<p><strong>Encoder (BERT):</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">Attention matrix (all words can see all words):</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">         The  cat  sat  on   the  mat</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">The      [ ✓    ✓    ✓    ✓    ✓    ✓ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">cat      [ ✓    ✓    ✓    ✓    ✓    ✓ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">sat      [ ✓    ✓    ✓    ✓    ✓    ✓ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">on       [ ✓    ✓    ✓    ✓    ✓    ✓ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">the      [ ✓    ✓    ✓    ✓    ✓    ✓ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">mat      [ ✓    ✓    ✓    ✓    ✓    ✓ ]</span><br/></div></code></pre></div></div>
+<p><strong>Decoder (GPT):</strong> ← What you learned!</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">Attention matrix (causal masking):</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">         The  cat  sat  on   the  mat</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">The      [ ✓    ✗    ✗    ✗    ✗    ✗ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">cat      [ ✓    ✓    ✗    ✗    ✗    ✗ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">sat      [ ✓    ✓    ✓    ✗    ✗    ✗ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">on       [ ✓    ✓    ✓    ✓    ✗    ✗ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">the      [ ✓    ✓    ✓    ✓    ✓    ✗ ]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">mat      [ ✓    ✓    ✓    ✓    ✓    ✓ ]</span><br/></div></code></pre></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=difference-2-use-cases>Difference 2: Use Cases<a href=#difference-2-use-cases class=hash-link aria-label="Direct link to Difference 2: Use Cases" title="Direct link to Difference 2: Use Cases" translate=no>​</a></h3>
+<p><strong>Encoder-only (BERT):</strong> Understanding and classification</p>
+<ul>
+<li class="">✓ Sentiment analysis: "Is this review positive or negative?"</li>
+<li class="">✓ Question answering: "Based on this paragraph, what is the answer?"</li>
+<li class="">✓ Named entity recognition: "Find all person names in this text"</li>
+<li class="">✓ Text classification: "Is this email spam?"</li>
+<li class="">✗ Cannot generate new text (no causal masking, would see its own output!)</li>
+</ul>
+<p><strong>Decoder-only (GPT):</strong> Generation</p>
+<ul>
+<li class="">✓ Text completion: "Once upon a time..." → generates story</li>
+<li class="">✓ Chatbots: "Hello!" → generates response</li>
+<li class="">✓ Code generation: "def sort_array" → generates function</li>
+<li class="">✓ Creative writing: "Write a poem about..." → generates poem</li>
+<li class="">⚠ Can also do understanding tasks, but less efficiently than encoders</li>
+</ul>
+<p><strong>Encoder-Decoder (T5):</strong> Transformation tasks</p>
+<ul>
+<li class="">✓ Translation: English → French</li>
+<li class="">✓ Summarization: Long article → short summary</li>
+<li class="">✓ Question generation: Paragraph → questions about it</li>
+<li class="">✓ Text-to-text anything: Flexibly handles many tasks</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=difference-3-architecture-components>Difference 3: Architecture Components<a href=#difference-3-architecture-components class=hash-link aria-label="Direct link to Difference 3: Architecture Components" title="Direct link to Difference 3: Architecture Components" translate=no>​</a></h3>
+<p><strong>What you learned (Decoder-only):</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">Input Embedding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">+ Positional Encoding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">┌─────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ Decoder Block 1     │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - Masked Attention  │ ← Causal mask!</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - FFN               │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">└─────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">┌─────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ Decoder Block 2     │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - Masked Attention  │ ← Causal mask!</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - FFN               │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">└─────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">... (more decoder blocks)</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Output Layer (Vocabulary)</span><br/></div></code></pre></div></div>
+<p><strong>Encoder-only (BERT):</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">Input Embedding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">+ Positional Encoding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">┌─────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ Encoder Block 1     │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - Attention (full)  │ ← No mask! Bidirectional!</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - FFN               │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">└─────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">┌─────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ Encoder Block 2     │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - Attention (full)  │ ← No mask! Bidirectional!</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - FFN               │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">└─────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">... (more encoder blocks)</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Classification Layer (or pooling)</span><br/></div></code></pre></div></div>
+<p><strong>Encoder-Decoder (T5, Original):</strong></p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">INPUT                          ENCODER SIDE</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">  ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">Input Embedding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">  ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">+ Positional Encoding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">  ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">┌─────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ Encoder Block 1     │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - Attention (full)  │ ← Bidirectional!</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - FFN               │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">└─────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">  ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">┌─────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ Encoder Block 2     │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - Attention (full)  │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">│ - FFN               │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">└─────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">  ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">[Encoded Representation]</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">  ↓ ─────────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                              ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    DECODER SIDE</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                              ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    Output Embedding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                              ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    + Positional Encoding</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                              ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    ┌─────────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ Decoder Block 1         │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ - Masked Attention      │ ← Causal!</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ - Cross-Attention       │ ← NEW! Attends to encoder!</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ - FFN                   │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    └─────────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                              ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    ┌─────────────────────────┐</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ Decoder Block 2         │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ - Masked Attention      │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ - Cross-Attention       │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    │ - FFN                   │</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    └─────────────────────────┘</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                              ↓</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">                    Output Layer</span><br/></div></code></pre></div></div>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-3-which-one-should-you-use>Part 3: Which One Should You Use?<a href=#part-3-which-one-should-you-use class=hash-link aria-label="Direct link to Part 3: Which One Should You Use?" title="Direct link to Part 3: Which One Should You Use?" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-tool-selection-guide>The Tool Selection Guide<a href=#the-tool-selection-guide class=hash-link aria-label="Direct link to The Tool Selection Guide" title="Direct link to The Tool Selection Guide" translate=no>​</a></h3>
+<p><strong>It's like choosing between a hammer, screwdriver, and wrench:</strong></p>
+<ul>
+<li class="">All are tools</li>
+<li class="">All have their place</li>
+<li class="">Using the wrong one makes the job harder!</li>
+</ul>
+<p><strong>Choose Decoder-Only (GPT) when:</strong></p>
+<ul>
+<li class="">✓ You want to <strong>generate</strong> text</li>
+<li class="">✓ You want <strong>open-ended</strong> responses</li>
+<li class="">✓ You want a <strong>chatbot</strong> or <strong>assistant</strong></li>
+<li class="">✓ You want <strong>code completion</strong></li>
+<li class="">✓ You want <strong>creative writing</strong></li>
+</ul>
+<p><strong>Examples:</strong></p>
+<ul>
+<li class="">"Write a story about a dragon"</li>
+<li class="">"Continue this email: 'Dear sir...'"</li>
+<li class="">"Generate Python code to sort a list"</li>
+</ul>
+<p><strong>Choose Encoder-Only (BERT) when:</strong></p>
+<ul>
+<li class="">✓ You want to <strong>understand</strong> or <strong>classify</strong> text</li>
+<li class="">✓ You have <strong>complete</strong> sentences to analyze</li>
+<li class="">✓ You want <strong>bidirectional</strong> context (can see everything)</li>
+<li class="">✓ You want to <strong>extract information</strong></li>
+</ul>
+<p><strong>Examples:</strong></p>
+<ul>
+<li class="">"Is this product review positive or negative?"</li>
+<li class="">"Find all company names in this document"</li>
+<li class="">"Which category does this news article belong to?"</li>
+</ul>
+<p><strong>Choose Encoder-Decoder (T5) when:</strong></p>
+<ul>
+<li class="">✓ You want to <strong>transform</strong> text from one form to another</li>
+<li class="">✓ You have <strong>fixed input</strong> and want <strong>generated output</strong></li>
+<li class="">✓ Input and output have <strong>different lengths</strong></li>
+<li class="">✓ You want <strong>conditional generation</strong></li>
+</ul>
+<p><strong>Examples:</strong></p>
+<ul>
+<li class="">"Translate this to French"</li>
+<li class="">"Summarize this 1000-word article in 100 words"</li>
+<li class="">"Convert this paragraph to bullet points"</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-4-what-makes-decoder-only-special-what-you-learned>Part 4: What Makes Decoder-Only Special (What You Learned)<a href=#part-4-what-makes-decoder-only-special-what-you-learned class=hash-link aria-label="Direct link to Part 4: What Makes Decoder-Only Special (What You Learned)" title="Direct link to Part 4: What Makes Decoder-Only Special (What You Learned)" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=why-gpt-architecture-became-dominant>Why GPT Architecture Became Dominant<a href=#why-gpt-architecture-became-dominant class=hash-link aria-label="Direct link to Why GPT Architecture Became Dominant" title="Direct link to Why GPT Architecture Became Dominant" translate=no>​</a></h3>
+<p><strong>In 2017-2019:</strong> Everyone used Encoder-Decoder (like the original paper)</p>
+<ul>
+<li class="">Google's T5</li>
+<li class="">Facebook's BART</li>
+<li class="">Most translation systems</li>
+</ul>
+<p><strong>Then GPT-2 and GPT-3 happened (decoder-only):</strong></p>
+<ul>
+<li class="">Simpler architecture (only one type of block!)</li>
+<li class="">Scales better (can train HUGE models)</li>
+<li class="">Surprisingly good at BOTH generation AND understanding</li>
+<li class="">Easier to train</li>
+</ul>
+<p><strong>The revelation:</strong> You don't need two separate components! A sufficiently large decoder can:</p>
+<ul>
+<li class="">Generate text (its obvious strength)</li>
+<li class="">Understand text (by treating understanding as generation: "Sentiment: positive")</li>
+<li class="">Translate (prompt it: "Translate to French: I love pizza → ")</li>
+<li class="">Summarize (prompt it: "Summary: [long text] → TL;DR:")</li>
+</ul>
+<p><strong>This is why GPT-3, GPT-4, Claude, and most modern LLMs use decoder-only architecture!</strong></p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-simplicity-advantage>The Simplicity Advantage<a href=#the-simplicity-advantage class=hash-link aria-label="Direct link to The Simplicity Advantage" title="Direct link to The Simplicity Advantage" translate=no>​</a></h3>
+<p><strong>Encoder-Decoder:</strong> Two separate components to tune</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">Encoder: 6 layers with bidirectional attention</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">+ Decoder: 6 layers with masked attention + cross-attention</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">= Complex! More hyperparameters, harder to optimize</span><br/></div></code></pre></div></div>
+<p><strong>Decoder-Only:</strong> One component repeated</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style=--prism-color:#F8F8F2;--prism-background-color:#282A36><div class=codeBlockContent_QJqH><pre tabindex=0 class="prism-code language-text codeBlock_bY9V thin-scrollbar" style=color:#F8F8F2;background-color:#282A36><code class=codeBlockLines_e6Vv><div class=token-line style=color:#F8F8F2><span class="token plain">Decoder: 12 layers with masked attention</span><br/></div><div class=token-line style=color:#F8F8F2><span class="token plain">= Simple! Same block repeated, easier to scale to 96+ layers</span><br/></div></code></pre></div></div>
+<p><strong>The trade-off:</strong></p>
+<ul>
+<li class=""><strong>Encoder-Decoder:</strong> More specialized, slightly better at specific tasks</li>
+<li class=""><strong>Decoder-Only:</strong> More general, easier to scale, one model for everything</li>
+</ul>
+<p>Modern trend: <strong>Decoder-only is winning</strong> because:</p>
+<ol>
+<li class="">Simpler = easier to train massive models</li>
+<li class="">One architecture = one codebase</li>
+<li class="">Prompting is flexible enough for most tasks</li>
+<li class="">Scales well to very large models (modern frontier LLMs are enormous, though companies often don't disclose the exact parameter counts)</li>
+</ol>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-5-the-missing-piece-cross-attention-in-encoder-decoder>Part 5: The Missing Piece (Cross-Attention in Encoder-Decoder)<a href=#part-5-the-missing-piece-cross-attention-in-encoder-decoder class=hash-link aria-label="Direct link to Part 5: The Missing Piece (Cross-Attention in Encoder-Decoder)" title="Direct link to Part 5: The Missing Piece (Cross-Attention in Encoder-Decoder)" translate=no>​</a></h2>
+<p><strong>"What's cross-attention?"</strong></p>
+<p>In encoder-decoder models, the decoder has <strong>three types of attention:</strong></p>
+<p><strong>1. Self-Attention (Masked):</strong> Look at previously generated tokens</p>
+<ul>
+<li class="">This is what you learned in Chapter 6!</li>
+<li class="">Causal masking applied</li>
+</ul>
+<p><strong>2. Cross-Attention (NEW):</strong> Look at the encoder's output</p>
+<ul>
+<li class="">Decoder's Query</li>
+<li class="">Encoder's Keys and Values</li>
+<li class="">No causal mask (can attend to full encoded input)</li>
+</ul>
+<p><strong>3. Feed-Forward:</strong> Individual processing</p>
+<ul>
+<li class="">This is what you learned in Chapter 8!</li>
+</ul>
+<p><strong>Cross-attention is like:</strong> You're writing an essay (decoder) while constantly referring back to your research notes (encoder).</p>
+<p><strong>Example: Translation</strong></p>
+<p>Input (English): "I love pizza"</p>
+<p><strong>Encoder processes</strong> "I love pizza" bidirectionally → creates rich representation</p>
+<p><strong>Decoder generates French:</strong></p>
+<p><strong>Generating "J'":</strong></p>
+<ul>
+<li class="">Self-attention: Look at what I've generated so far (nothing yet)</li>
+<li class=""><strong>Cross-attention: Look at entire English input</strong> "I love pizza" → understands this is about "I"</li>
+<li class="">Generates: "J'"</li>
+</ul>
+<p><strong>Generating "aime":</strong></p>
+<ul>
+<li class="">Self-attention: Look at "J'"</li>
+<li class=""><strong>Cross-attention: Look at entire English input</strong> → understands "love" is the verb</li>
+<li class="">Generates: "aime"</li>
+</ul>
+<p><strong>Generating "la":</strong></p>
+<ul>
+<li class="">Self-attention: Look at "J' aime"</li>
+<li class=""><strong>Cross-attention: Look at entire English input</strong> → understands "pizza" needs an article</li>
+<li class="">Generates: "la"</li>
+</ul>
+<p>The cross-attention lets the decoder constantly "peek" at the source text while generating!</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-6-what-you-learned-vs-what-exists>Part 6: What You Learned vs What Exists<a href=#part-6-what-you-learned-vs-what-exists class=hash-link aria-label="Direct link to Part 6: What You Learned vs What Exists" title="Direct link to Part 6: What You Learned vs What Exists" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=clarifying-your-knowledge>Clarifying Your Knowledge<a href=#clarifying-your-knowledge class=hash-link aria-label="Direct link to Clarifying Your Knowledge" title="Direct link to Clarifying Your Knowledge" translate=no>​</a></h3>
+<p><strong>You learned:</strong></p>
+<ul>
+<li class="">✅ Embeddings (Chapter 4) - <strong>Used by all three architectures</strong></li>
+<li class="">✅ Positional encoding (Chapter 5) - <strong>Used by all three</strong></li>
+<li class="">✅ Self-attention with causal masking (Chapter 6, 7) - <strong>Decoder-only specific</strong></li>
+<li class="">✅ Multi-head attention (Chapter 6) - <strong>Used by all three</strong></li>
+<li class="">✅ Feed-forward network (Chapter 8) - <strong>Used by all three</strong></li>
+<li class="">✅ Residual connections (Chapter 9) - <strong>Used by all three</strong></li>
+<li class="">✅ Layer normalization (Chapter 9) - <strong>Used by all three</strong></li>
+<li class="">✅ Stacking blocks (Chapter 11) - <strong>Used by all three</strong></li>
+<li class="">✅ Output head (Chapter 12) - <strong>Decoder-only (vocab projection)</strong></li>
+<li class="">✅ Causal masking (Chapter 7) - <strong>Decoder-only specific</strong></li>
+<li class="">✅ Autoregressive generation (Chapter 14) - <strong>Decoder-only specific</strong></li>
+</ul>
+<p><strong>You didn't learn:</strong></p>
+<ul>
+<li class="">✗ Bidirectional attention (used in encoders)</li>
+<li class="">✗ Cross-attention (used in encoder-decoder)</li>
+<li class="">✗ Encoder-specific output layers (pooling, classification heads)</li>
+</ul>
+<p><strong>But here's the great news:</strong> About 80% of what you learned applies to ALL transformers! The core concepts (embeddings, positional encoding, attention mechanism, FFN, residuals) are universal!</p>
+<p><strong>To understand encoder-only (BERT):</strong></p>
+<ul>
+<li class="">Remove causal masking (Chapter 7) → allow full bidirectional attention</li>
+<li class="">Change output head (Chapter 12) → add classification layer instead of vocabulary</li>
+<li class="">That's it! Everything else is the same!</li>
+</ul>
+<p><strong>To understand encoder-decoder (T5):</strong></p>
+<ul>
+<li class="">Add an encoder stack (like decoder but bidirectional)</li>
+<li class="">Add cross-attention in decoder blocks (decoder attends to encoder output)</li>
+<li class="">Keep causal masking in decoder self-attention</li>
+<li class="">Rest is the same!</li>
+</ul>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-7-modern-landscape-whats-actually-used>Part 7: Modern Landscape (What's Actually Used)<a href=#part-7-modern-landscape-whats-actually-used class=hash-link aria-label="Direct link to Part 7: Modern Landscape (What's Actually Used)" title="Direct link to Part 7: Modern Landscape (What's Actually Used)" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-popularity-contest>The Popularity Contest<a href=#the-popularity-contest class=hash-link aria-label="Direct link to The Popularity Contest" title="Direct link to The Popularity Contest" translate=no>​</a></h3>
+<p><strong>Decoder-Only (GPT-style) is the dominant pattern in today's frontier LLM landscape:</strong></p>
+<p><strong>OpenAI:</strong></p>
+<ul>
+<li class="">GPT-3, GPT-3.5, and GPT-4-class systems: Decoder-only</li>
+<li class="">Used by ChatGPT, GitHub Copilot</li>
+</ul>
+<p><strong>Meta (Facebook):</strong></p>
+<ul>
+<li class="">LLaMA, LLaMA 2, LLaMA 3: Decoder-only</li>
+</ul>
+<p><strong>Anthropic:</strong></p>
+<ul>
+<li class="">Claude-family systems: Decoder-only</li>
+</ul>
+<p><strong>Google:</strong></p>
+<ul>
+<li class="">PaLM-family and Gemini-family systems rely heavily on decoder-style language model foundations in many major LLM deployments</li>
+</ul>
+<p><strong>Why the shift?</strong></p>
+<ol>
+<li class=""><strong>Simpler to scale:</strong> One architecture scales cleanly</li>
+<li class=""><strong>In-context learning:</strong> Prompting is incredibly powerful</li>
+<li class=""><strong>General-purpose:</strong> One model, many tasks</li>
+<li class=""><strong>Transfer learning:</strong> Pre-train once, use everywhere</li>
+</ol>
+<p><strong>Encoder-Only (BERT-style) still used for:</strong></p>
+<ul>
+<li class="">Search engines (understanding queries)</li>
+<li class="">Document classification</li>
+<li class="">Specialized understanding tasks</li>
+<li class="">When you DON'T need generation</li>
+</ul>
+<p><strong>Encoder-Decoder less common but still used for:</strong></p>
+<ul>
+<li class="">Translation services</li>
+<li class="">Summarization systems</li>
+<li class="">Text-to-text transformation tools</li>
+</ul>
+<p><strong>The trend:</strong> Decoder-only is becoming the default because it's simpler and more general-purpose!</p>
+<hr/>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id=part-8-summary---what-you-actually-know>Part 8: Summary - What You Actually Know<a href=#part-8-summary---what-you-actually-know class=hash-link aria-label="Direct link to Part 8: Summary - What You Actually Know" title="Direct link to Part 8: Summary - What You Actually Know" translate=no>​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=the-congratulations-moment>The Congratulations Moment<a href=#the-congratulations-moment class=hash-link aria-label="Direct link to The Congratulations Moment" title="Direct link to The Congratulations Moment" translate=no>​</a></h3>
+<p><strong>You learned the DECODER-ONLY architecture (GPT-style)</strong>, which is:</p>
+<p>✅ <strong>The most popular architecture today</strong> (GPT-class, Claude-class, and LLaMA-class systems)
+✅ <strong>The most general-purpose</strong> (can do generation + understanding)
+✅ <strong>The simplest to understand</strong> (one component type, repeated)
+✅ <strong>The most scalable</strong> (easiest to train at massive scale)
+✅ <strong>The foundation for modern AI</strong> (ChatGPT, GitHub Copilot, etc.)</p>
+<p><strong>This was the RIGHT architecture to learn first!</strong></p>
+<p><strong>You could have learned:</strong></p>
+<ul>
+<li class="">Encoder-only (BERT) - more specialized, less popular now</li>
+<li class="">Encoder-decoder (T5) - more complex, two components to understand</li>
+</ul>
+<p><strong>But you learned decoder-only, which gives you:</strong></p>
+<ul>
+<li class="">Understanding of the most modern systems</li>
+<li class="">Knowledge applicable to GPT-4, Claude, LLaMA</li>
+<li class="">Foundation to understand the others (just minor modifications)</li>
+<li class="">Career-relevant skills (most jobs use decoder-only models)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=how-to-think-about-the-three-types>How to Think About the Three Types<a href=#how-to-think-about-the-three-types class=hash-link aria-label="Direct link to How to Think About the Three Types" title="Direct link to How to Think About the Three Types" translate=no>​</a></h3>
+<p><strong>Simple mental model:</strong></p>
+<p><strong>Encoder:</strong> A reader who understands but can't write</p>
+<ul>
+<li class="">Reads everything first</li>
+<li class="">Understands deeply</li>
+<li class="">Classifies, extracts, analyzes</li>
+<li class="">But doesn't create new content</li>
+</ul>
+<p><strong>Decoder:</strong> A writer who creates step-by-step</p>
+<ul>
+<li class="">Writes one word at a time</li>
+<li class="">Can only see what's written so far</li>
+<li class="">Generates, creates, continues</li>
+<li class="">This is what you mastered!</li>
+</ul>
+<p><strong>Encoder-Decoder:</strong> A translator who reads then writes</p>
+<ul>
+<li class="">Reads source fully (encoder)</li>
+<li class="">Writes target step-by-step (decoder)</li>
+<li class="">Best for transforming content</li>
+</ul>
+<p><strong>You learned the writer (decoder)</strong> - the most versatile and widely used pattern in modern LLMs.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=chapter-summary>Chapter Summary<a href=#chapter-summary class=hash-link aria-label="Direct link to Chapter Summary" title="Direct link to Chapter Summary" translate=no>​</a></h3>
+<p><strong>Key Concepts:</strong></p>
+<ul>
+<li class=""><strong>Three architectures</strong>: Encoder-only (BERT), Decoder-only (GPT), Encoder-Decoder (T5)</li>
+<li class=""><strong>Attention direction</strong>: Bidirectional (encoder) vs causal (decoder)</li>
+<li class=""><strong>Use cases</strong>: Classification (encoder), generation (decoder), transformation (encoder-decoder)</li>
+<li class=""><strong>Cross-attention</strong>: Decoder attending to encoder output in encoder-decoder models</li>
+<li class=""><strong>Modern trend</strong>: Decoder-only dominates because it's simpler and more general</li>
+</ul>
+<p><strong>Remember:</strong></p>
+<ul>
+<li class="">80% of what you learned applies to ALL transformer variants</li>
+<li class="">Decoder-only is the dominant architecture in modern LLMs</li>
+<li class="">To go from decoder-only to encoder-only: remove causal masking</li>
+<li class="">To go from decoder-only to encoder-decoder: add encoder stack + cross-attention</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id=whats-next>What's Next?<a href=#whats-next class=hash-link aria-label="Direct link to What's Next?" title="Direct link to What's Next?" translate=no>​</a></h3>
+<p>Chapter 21 provides quick quizzes to test your understanding of everything you've learned across the entire course. Then Chapter 22 points you toward resources for going further!</p>
+<hr/>
+<p><strong>Course navigation:</strong> <a class="" href=/gpt4dummies/chapter-19-from-language-model-to-chatgpt>Previous: Chapter 19 - From Language Model to ChatGPT</a> | <a class="" href=/gpt4dummies/chapter-21-quick-quizzes>Next: Chapter 21 - Quick Quizzes</a></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href=/gpt4dummies/chapter-19-from-language-model-to-chatgpt><div class=pagination-nav__sublabel>Previous</div><div class=pagination-nav__label>From Language Model to ChatGPT</div></a><a class="pagination-nav__link pagination-nav__link--next" href=/gpt4dummies/chapter-21-quick-quizzes><div class=pagination-nav__sublabel>Next</div><div class=pagination-nav__label>Quick Quizzes</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href=#chapter-20-the-three-transformer-architectures-decoder-encoder-encoder-decoder class="table-of-contents__link toc-highlight">Chapter 20: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)</a><ul><li><a href=#what-youll-learn class="table-of-contents__link toc-highlight">What You'll Learn</a><li><a href=#building-on-previous-chapters class="table-of-contents__link toc-highlight">Building on Previous Chapters</a><li><a href=#the-critical-question-what-exactly-did-we-build class="table-of-contents__link toc-highlight">The Critical Question: What Exactly Did We Build?</a></ul><li><a href=#part-1-understanding-the-three-architectures class="table-of-contents__link toc-highlight">Part 1: Understanding the Three Architectures</a><ul><li><a href=#the-restaurant-analogy-three-different-restaurant-types class="table-of-contents__link toc-highlight">The Restaurant Analogy (Three Different Restaurant Types)</a><li><a href=#visual-comparison class="table-of-contents__link toc-highlight">Visual Comparison</a></ul><li><a href=#part-2-key-differences-explained class="table-of-contents__link toc-highlight">Part 2: Key Differences Explained</a><ul><li><a href=#difference-1-attention-direction class="table-of-contents__link toc-highlight">Difference 1: Attention Direction</a><li><a href=#difference-2-use-cases class="table-of-contents__link toc-highlight">Difference 2: Use Cases</a><li><a href=#difference-3-architecture-components class="table-of-contents__link toc-highlight">Difference 3: Architecture Components</a></ul><li><a href=#part-3-which-one-should-you-use class="table-of-contents__link toc-highlight">Part 3: Which One Should You Use?</a><ul><li><a href=#the-tool-selection-guide class="table-of-contents__link toc-highlight">The Tool Selection Guide</a></ul><li><a href=#part-4-what-makes-decoder-only-special-what-you-learned class="table-of-contents__link toc-highlight">Part 4: What Makes Decoder-Only Special (What You Learned)</a><ul><li><a href=#why-gpt-architecture-became-dominant class="table-of-contents__link toc-highlight">Why GPT Architecture Became Dominant</a><li><a href=#the-simplicity-advantage class="table-of-contents__link toc-highlight">The Simplicity Advantage</a></ul><li><a href=#part-5-the-missing-piece-cross-attention-in-encoder-decoder class="table-of-contents__link toc-highlight">Part 5: The Missing Piece (Cross-Attention in Encoder-Decoder)</a><li><a href=#part-6-what-you-learned-vs-what-exists class="table-of-contents__link toc-highlight">Part 6: What You Learned vs What Exists</a><ul><li><a href=#clarifying-your-knowledge class="table-of-contents__link toc-highlight">Clarifying Your Knowledge</a></ul><li><a href=#part-7-modern-landscape-whats-actually-used class="table-of-contents__link toc-highlight">Part 7: Modern Landscape (What's Actually Used)</a><ul><li><a href=#the-popularity-contest class="table-of-contents__link toc-highlight">The Popularity Contest</a></ul><li><a href=#part-8-summary---what-you-actually-know class="table-of-contents__link toc-highlight">Part 8: Summary - What You Actually Know</a><ul><li><a href=#the-congratulations-moment class="table-of-contents__link toc-highlight">The Congratulations Moment</a><li><a href=#how-to-think-about-the-three-types class="table-of-contents__link toc-highlight">How to Think About the Three Types</a><li><a href=#chapter-summary class="table-of-contents__link toc-highlight">Chapter Summary</a><li><a href=#whats-next class="table-of-contents__link toc-highlight">What's Next?</a></ul></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Course</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-00-what-are-transformers>What Are Transformers?</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-01-the-complete-pipeline>The Complete Pipeline</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-18-putting-it-all-together>Putting It All Together</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>Reference</div><ul class="footer__items clean-list"><li class=footer__item><a class=footer__link-item href=/gpt4dummies/appendix-math-symbols-quick-reference>Math Symbols</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-21-quick-quizzes>Quick Quizzes</a><li class=footer__item><a class=footer__link-item href=/gpt4dummies/chapter-22-going-further>Going Further</a></ul></div><div class="theme-layout-footer-column col footer__col"><div class=footer__title>More</div><ul class="footer__items clean-list"><li class=footer__item><a href=https://github.com/rimomcosta/building-a-transformer target=_blank rel="noopener noreferrer" class=footer__link-item>GitHub<svg width=13.5 height=13.5 aria-label="(opens in new tab)" class=iconExternalLink_nPIU><use href=#theme-svg-external-link /></svg></a></ul></div></div><div class="footer__bottom text--center"><div class=footer__copyright>Copyright © 2026 Rimom Costa & Netanel Cohen Solal. Built with Docusaurus.</div></div></div></footer></div></body>

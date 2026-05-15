@@ -16,11 +16,11 @@ const config = {
     v4: true,
   },
 
-  url: 'https://your-docusaurus-site.example.com',
-  baseUrl: '/',
+  url: 'https://netanel-cs.github.io',
+  baseUrl: '/gpt4dummies/',
+  organizationName: 'netanel-cs',
+  projectName: 'gpt4dummies',
 
-  organizationName: 'rimomcosta',
-  projectName: 'building-a-transformer',
 
   onBrokenLinks: 'warn',
 
