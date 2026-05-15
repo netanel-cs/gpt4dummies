@@ -2,7 +2,11 @@
 
 > *A Super-Friendly Tutorial for Curious Learners, Students, and Practitioners*
 
-**Author:** [Rimom Costa](mailto:rimomcosta@gmail.com)
+**Authors:** 
+- [Rimom Costa](mailto:rimomcosta@gmail.com) (Original Author)
+- Netanel Cohen Solal (Co-Author - Educational Redesign)
+
+**Original Repository:** https://github.com/rimomcosta/Building_a_Transformer/
 
 ---
 
@@ -606,7 +610,8 @@ Special thanks to everyone who has provided feedback, found bugs, or contributed
 
 ## Contact & Community
 
-- **Author:** Rimom Costa - [rimomcosta@gmail.com](mailto:rimomcosta@gmail.com)
+- **Original Author:** Rimom Costa - [rimomcosta@gmail.com](mailto:rimomcosta@gmail.com)
+- **Co-Author (Educational Redesign):** Netanel Cohen Solal
 - **Issues:** Found a bug or have a suggestion? [Open an issue](../../issues)
 - **Discussions:** Questions or want to chat? [Start a discussion](../../discussions)
 
@@ -616,7 +621,7 @@ Special thanks to everyone who has provided feedback, found bugs, or contributed
 
 MIT License
 
-Copyright (c) 2025 Rimom Costa
+Copyright (c) 2025 Rimom Costa & Netanel Cohen Solal
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
