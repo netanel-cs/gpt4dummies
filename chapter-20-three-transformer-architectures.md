@@ -1,4 +1,19 @@
-## Chapter 19: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)
+## Chapter 20: The Three Transformer Architectures (Decoder, Encoder, Encoder-Decoder)
+
+So far we've taught you one specific type of transformer—the decoder-only architecture used by GPT. But the transformer family actually comes in three flavors, each designed for different tasks. This chapter maps what you already know onto the full landscape so you can navigate conversations about BERT, T5, and other architectures with confidence.
+
+### What You'll Learn
+
+By the end of this chapter, you'll understand:
+- The **three transformer architectures**: encoder-only, decoder-only, and encoder-decoder
+- How each architecture uses attention differently (bidirectional vs causal)
+- Which architecture to choose for which task (generation, classification, translation)
+- Why **decoder-only (GPT-style) became dominant** in modern LLMs
+- What **cross-attention** is and how it works in encoder-decoder models
+
+### Building on Previous Chapters
+
+Everything you learned in Chapters 1-18 is the **decoder-only** architecture. This chapter extends your knowledge by showing two additional variants—and you'll discover that about 80% of what you already know applies to all three!
 
 ### The Critical Question: What Exactly Did We Build?
 
@@ -55,7 +70,7 @@ Let's understand all three so you're not confused when you hear about BERT or T5
 
 **In GPT:** When predicting after "I love", the model can ONLY see "I love" (not future words). It generates "pizza", then generates the next word seeing "I love pizza", and so on!
 
-**This is what we taught you!** Everything in Chapters 1-17 is the decoder-only architecture!
+**This is what we taught you!** Everything in Chapters 1-18 is the decoder-only architecture!
 
 ---
 
@@ -369,7 +384,7 @@ Modern trend: **Decoder-only is winning** because:
 In encoder-decoder models, the decoder has **three types of attention:**
 
 **1. Self-Attention (Masked):** Look at previously generated tokens
-- This is what you learned in Chapter 5!
+- This is what you learned in Chapter 6!
 - Causal masking applied
 
 **2. Cross-Attention (NEW):** Look at the encoder's output
@@ -378,7 +393,7 @@ In encoder-decoder models, the decoder has **three types of attention:**
 - No causal mask (can attend to full encoded input)
 
 **3. Feed-Forward:** Individual processing
-- This is what you learned in Chapter 7!
+- This is what you learned in Chapter 8!
 
 **Cross-attention is like:** You're writing an essay (decoder) while constantly referring back to your research notes (encoder).
 
@@ -414,17 +429,17 @@ The cross-attention lets the decoder constantly "peek" at the source text while 
 ### Clarifying Your Knowledge
 
 **You learned:**
-- ✅ Embeddings (Chapter 3) - **Used by all three architectures**
-- ✅ Positional encoding (Chapter 4) - **Used by all three**
-- ✅ Self-attention with causal masking (Chapter 5, 12) - **Decoder-only specific**
-- ✅ Multi-head attention (Chapter 5) - **Used by all three**
-- ✅ Feed-forward network (Chapter 7) - **Used by all three**
-- ✅ Residual connections (Chapter 8) - **Used by all three**
-- ✅ Layer normalization (Chapter 8) - **Used by all three**
-- ✅ Stacking blocks (Chapter 9) - **Used by all three**
-- ✅ Output head (Chapter 10) - **Decoder-only (vocab projection)**
-- ✅ Causal masking (Chapter 12) - **Decoder-only specific**
-- ✅ Autoregressive generation (Chapter 13) - **Decoder-only specific**
+- ✅ Embeddings (Chapter 4) - **Used by all three architectures**
+- ✅ Positional encoding (Chapter 5) - **Used by all three**
+- ✅ Self-attention with causal masking (Chapter 6, 7) - **Decoder-only specific**
+- ✅ Multi-head attention (Chapter 6) - **Used by all three**
+- ✅ Feed-forward network (Chapter 8) - **Used by all three**
+- ✅ Residual connections (Chapter 9) - **Used by all three**
+- ✅ Layer normalization (Chapter 9) - **Used by all three**
+- ✅ Stacking blocks (Chapter 11) - **Used by all three**
+- ✅ Output head (Chapter 12) - **Decoder-only (vocab projection)**
+- ✅ Causal masking (Chapter 7) - **Decoder-only specific**
+- ✅ Autoregressive generation (Chapter 14) - **Decoder-only specific**
 
 **You didn't learn:**
 - ✗ Bidirectional attention (used in encoders)
@@ -434,8 +449,8 @@ The cross-attention lets the decoder constantly "peek" at the source text while 
 **But here's the great news:** About 80% of what you learned applies to ALL transformers! The core concepts (embeddings, positional encoding, attention mechanism, FFN, residuals) are universal!
 
 **To understand encoder-only (BERT):**
-- Remove causal masking (Chapter 12) → allow full bidirectional attention
-- Change output head (Chapter 10) → add classification layer instead of vocabulary
+- Remove causal masking (Chapter 7) → allow full bidirectional attention
+- Change output head (Chapter 12) → add classification layer instead of vocabulary
 - That's it! Everything else is the same!
 
 **To understand encoder-decoder (T5):**
@@ -533,6 +548,25 @@ The cross-attention lets the decoder constantly "peek" at the source text while 
 
 **You learned the writer (decoder)** - the most versatile and widely used pattern in modern LLMs.
 
+### Chapter Summary
+
+**Key Concepts:**
+- **Three architectures**: Encoder-only (BERT), Decoder-only (GPT), Encoder-Decoder (T5)
+- **Attention direction**: Bidirectional (encoder) vs causal (decoder)
+- **Use cases**: Classification (encoder), generation (decoder), transformation (encoder-decoder)
+- **Cross-attention**: Decoder attending to encoder output in encoder-decoder models
+- **Modern trend**: Decoder-only dominates because it's simpler and more general
+
+**Remember:**
+- 80% of what you learned applies to ALL transformer variants
+- Decoder-only is the dominant architecture in modern LLMs
+- To go from decoder-only to encoder-only: remove causal masking
+- To go from decoder-only to encoder-decoder: add encoder stack + cross-attention
+
+### What's Next?
+
+Chapter 21 provides quick quizzes to test your understanding of everything you've learned across the entire course. Then Chapter 22 points you toward resources for going further!
+
 ---
 
-**Course navigation:** [Previous: Chapter 18 - From Language Model to ChatGPT](chapter-18-from-language-model-to-chatgpt.md) | [Next: Chapter 20 - Quick Quizzes](chapter-20-quick-quizzes.md)
+**Course navigation:** [Previous: Chapter 19 - From Language Model to ChatGPT](chapter-19-from-language-model-to-chatgpt.md) | [Next: Chapter 21 - Quick Quizzes](chapter-21-quick-quizzes.md)

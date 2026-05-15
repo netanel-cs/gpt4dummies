@@ -33,68 +33,42 @@ This is **not** your typical AI tutorial. This is a complete, from-first-princip
 **Click on any course section to jump directly to that part of the course!**
 
 ### Preparation
-- [**Math Symbols Quick Reference:** Your Decoder Ring](appendix-math-symbols-quick-reference.md#math-symbols-quick-reference-your-decoder-ring) - The notation guide to read before the course
-- [**Introduction:** What Are Transformers Really?](00-introduction.md#introduction-what-are-transformers-really) - The big-picture starting point
+- [**Math Symbols Quick Reference:** Your Decoder Ring](appendix-math-symbols-quick-reference.md) - The notation guide to read before the course
 
-### Foundation (Chapters 0-4)
-- [**Chapter 0:** The Grand Vision](chapter-00-grand-vision.md#chapter-0-the-grand-vision) - What problem are we solving?
-- [**Chapter 1:** Building Our Vocabulary](chapter-01-building-our-vocabulary.md#chapter-1-building-our-vocabulary-the-dictionary) - The token dictionary
-- [**Chapter 2:** Tokenization](chapter-02-tokenization.md#chapter-2-tokenization-chopping-text-into-pieces) - Byte-Pair Encoding (BPE) explained
-- [**Chapter 3:** Embeddings](chapter-03-embeddings.md#chapter-3-embeddings-giving-numbers-meaning) - Giving numbers meaning
-- [**Chapter 4:** Positional Encoding](chapter-04-positional-encoding.md#chapter-4-positional-encoding-teaching-word-order) - Teaching word order with sine waves
-  - [Part 1: Understanding the Core Problem](chapter-04-positional-encoding.md#part-1-understanding-the-core-problem)
-  - [Part 2: Failed Attempts (Learning from Mistakes)](chapter-04-positional-encoding.md#part-2-failed-attempts-learning-from-mistakes)
-  - [Part 3: The Breakthrough — Understanding Waves](chapter-04-positional-encoding.md#part-3-the-breakthrough-—-understanding-waves)
-  - [Part 4: Building the Solution Step-by-Step](chapter-04-positional-encoding.md#part-4-building-the-solution-stepbystep)
-  - [Part 5: Calculating Position Encodings (Hands-On!)](chapter-04-positional-encoding.md#part-5-calculating-position-encodings-handson)
-  - [Part 6: Combining Position with Word Meaning](chapter-04-positional-encoding.md#part-6-combining-position-with-word-meaning)
-  - [Part 7: Critical Question About Training](chapter-04-positional-encoding.md#part-7-critical-question-about-training)
-  - [Part 8: Why This Solution Is Beautiful](chapter-04-positional-encoding.md#part-8-why-this-solution-is-beautiful)
-  - [Part 9: Summary and Key Takeaways](chapter-04-positional-encoding.md#part-9-summary-and-key-takeaways)
+### The Big Picture (Chapters 0-1)
+- [**Chapter 0:** What Are Transformers?](chapter-00-what-are-transformers.md) - What they are, why they matter, and what problem we're solving
+- [**Chapter 1:** The Complete Pipeline at a Glance](chapter-01-the-complete-pipeline.md) - See the entire transformer from input to output before diving in
 
-### Core Architecture (Chapters 5-10)
-- [**Chapter 5:** Multi-Head Self-Attention](chapter-05-multi-head-self-attention.md#chapter-5-multihead-selfattention-the-heart) - The heart of transformers
-  - [Part 1: Understanding the Core Concept](chapter-05-multi-head-self-attention.md#part-1-understanding-the-core-concept)
-  - [Part 2: Multi-Head Attention (Why Multiple Perspectives?)](chapter-05-multi-head-self-attention.md#part-2-multihead-attention-why-multiple-perspectives)
-  - [Part 3: The Mathematics (Step-by-Step Calculations)](chapter-05-multi-head-self-attention.md#part-3-the-mathematics-stepbystep-calculations)
-  - [Part 4: Computing Similarity (The Dot Product)](chapter-05-multi-head-self-attention.md#part-4-computing-similarity-the-dot-product)
-  - [Part 5: Converting Scores to Probabilities (Softmax)](chapter-05-multi-head-self-attention.md#part-5-converting-scores-to-probabilities-softmax)
-- [**Chapter 6:** Dropout](chapter-06-dropout.md#chapter-6-dropout-the-training-safety-net) - The training safety net
-- [**Chapter 7:** Feed-Forward Network](chapter-07-feed-forward-network.md#chapter-7-feedforward-network-individual-processing) - Individual word processing
-- [**Chapter 8:** Residual Connections & Layer Normalization](chapter-08-residual-connections-layer-normalization.md#chapter-8-residual-connections--layer-normalization) - Gradient highways
-- [**Chapter 9:** Stacking Transformer Blocks](chapter-09-stacking-transformer-blocks.md#chapter-9-stacking-transformer-blocks) - Building depth
-- [**Chapter 10:** The Output Head](chapter-10-output-head.md#chapter-10-the-output-head-predicting-next-token) - Predicting the next token
+### Input Preparation (Chapters 2-5)
+- [**Chapter 2:** Building Our Vocabulary](chapter-02-building-our-vocabulary.md) - The token dictionary
+- [**Chapter 3:** Tokenization](chapter-03-tokenization.md) - Byte-Pair Encoding (BPE) explained
+- [**Chapter 4:** Embeddings](chapter-04-embeddings.md) - Giving numbers meaning
+- [**Chapter 5:** Positional Encoding](chapter-05-positional-encoding.md) - Teaching word order with sine waves
 
-### Training & Inference (Chapters 11-13)
-- [**Chapter 11:** Training the Transformer](chapter-11-training-the-transformer.md#chapter-11-training-the-transformer-the-learning-process) - Backpropagation, loss functions, optimizers
-- [**Chapter 12:** Causal Masking](chapter-12-causal-masking.md#chapter-12-causal-masking-no-cheating) - Preventing the model from cheating
-- [**Chapter 13:** Inference](chapter-13-inference.md#chapter-13-inference-using-the-trained-model) - Using the trained model (with KV cache optimization!)
+### The Transformer Block (Chapters 6-10)
+- [**Chapter 6:** Multi-Head Self-Attention](chapter-06-multi-head-self-attention.md) - The heart of transformers
+- [**Chapter 7:** Causal Masking](chapter-07-causal-masking.md) - No peeking at future words!
+- [**Chapter 8:** Feed-Forward Network](chapter-08-feed-forward-network.md) - Individual word processing
+- [**Chapter 9:** Residual Connections & Layer Normalization](chapter-09-residual-connections-layer-normalization.md) - Gradient highways and stability
+- [**Chapter 10:** Dropout](chapter-10-dropout.md) - The training safety net
 
-### Advanced Topics (Chapters 14-17)
-- [**Chapter 14:** All the Hyperparameters](chapter-14-all-the-hyperparameters.md#chapter-14-all-the-hyperparameters-the-control-panel) - The complete control panel
-- [**Chapter 15:** Additional Techniques](chapter-15-additional-techniques.md#chapter-15-additional-techniques) - Gradient accumulation, mixed precision, checkpointing
-- [**Chapter 16:** Common Training Problems & Solutions](chapter-16-common-training-problems-solutions.md#chapter-16-common-training-problems--solutions) - Debugging guide
-- [**Chapter 17:** Putting It All Together](chapter-17-putting-it-all-together.md#chapter-17-putting-it-all-together-complete-example) - Complete end-to-end example
+### Building the Full Model (Chapters 11-14)
+- [**Chapter 11:** Stacking Transformer Blocks](chapter-11-stacking-transformer-blocks.md) - Building depth and understanding
+- [**Chapter 12:** The Output Head](chapter-12-output-head.md) - Predicting the next token
+- [**Chapter 13:** Training the Transformer](chapter-13-training-the-transformer.md) - Backpropagation, loss functions, optimizers
+- [**Chapter 14:** Inference](chapter-14-inference.md) - Using the trained model (with KV cache!)
 
-### Real-World Applications (Chapters 18-21)
-- [**Chapter 18:** From Language Model to ChatGPT](chapter-18-from-language-model-to-chatgpt.md#chapter-18-from-language-model-to-chatgpt-the-three-training-stages) - The three training stages (pre-training, fine-tuning, RLHF)
-  - [Part 1: Pre-Training (Building the Foundation)](chapter-18-from-language-model-to-chatgpt.md#part-1-pretraining-building-the-foundation)
-  - [Part 2: Fine-Tuning (Specialization)](chapter-18-from-language-model-to-chatgpt.md#part-2-finetuning-specialization)
-  - [Part 3: Instruction Tuning & RLHF (Making It Helpful)](chapter-18-from-language-model-to-chatgpt.md#part-3-instruction-tuning--rlhf-making-it-helpful)
-  - [Part 4: Practical Implications](chapter-18-from-language-model-to-chatgpt.md#part-4-practical-implications)
-  - [Part 5: The Timeline of Modern LLMs](chapter-18-from-language-model-to-chatgpt.md#part-5-the-timeline-of-modern-llms)
-  - [Part 6: Key Takeaways](chapter-18-from-language-model-to-chatgpt.md#part-6-key-takeaways)
-- [**Chapter 19:** Three Transformer Architectures](chapter-19-three-transformer-architectures.md#chapter-19-the-three-transformer-architectures-decoder-encoder-encoderdecoder) - Understanding encoder vs decoder vs encoder-decoder
-  - [Part 1: Understanding the Three Architectures](chapter-19-three-transformer-architectures.md#part-1-understanding-the-three-architectures)
-  - [Part 2: Key Differences Explained](chapter-19-three-transformer-architectures.md#part-2-key-differences-explained)
-  - [Part 3: Which One Should You Use?](chapter-19-three-transformer-architectures.md#part-3-which-one-should-you-use)
-  - [Part 4: What Makes Decoder-Only Special (What You Learned)](chapter-19-three-transformer-architectures.md#part-4-what-makes-decoderonly-special-what-you-learned)
-  - [Part 5: The Missing Piece (Cross-Attention in Encoder-Decoder)](chapter-19-three-transformer-architectures.md#part-5-the-missing-piece-crossattention-in-encoderdecoder)
-  - [Part 6: What You Learned vs What Exists](chapter-19-three-transformer-architectures.md#part-6-what-you-learned-vs-what-exists)
-  - [Part 7: Modern Landscape (What's Actually Used)](chapter-19-three-transformer-architectures.md#part-7-modern-landscape-whats-actually-used)
-  - [Part 8: Summary - What You Actually Know](chapter-19-three-transformer-architectures.md#part-8-summary--what-you-actually-know)
-- [**Chapter 20:** Quick Quizzes](chapter-20-quick-quizzes.md#chapter-20-quick-quizzes-test-yourself) - Test your understanding
-- [**Chapter 21:** Going Further](chapter-21-going-further.md#chapter-21-going-further) - Next steps and resources
+### Advanced Topics (Chapters 15-18)
+- [**Chapter 15:** All the Hyperparameters](chapter-15-all-the-hyperparameters.md) - The complete control panel
+- [**Chapter 16:** Common Training Problems & Solutions](chapter-16-common-training-problems-solutions.md) - Debugging guide
+- [**Chapter 17:** Additional Techniques](chapter-17-additional-techniques.md) - Gradient accumulation, mixed precision, checkpointing
+- [**Chapter 18:** Putting It All Together](chapter-18-putting-it-all-together.md) - Complete end-to-end walkthrough
+
+### Real-World Applications (Chapters 19-22)
+- [**Chapter 19:** From Language Model to ChatGPT](chapter-19-from-language-model-to-chatgpt.md) - The three training stages (pre-training, fine-tuning, RLHF)
+- [**Chapter 20:** Three Transformer Architectures](chapter-20-three-transformer-architectures.md) - Encoder vs decoder vs encoder-decoder
+- [**Chapter 21:** Quick Quizzes](chapter-21-quick-quizzes.md) - Test your understanding
+- [**Chapter 22:** Going Further](chapter-22-going-further.md) - Next steps and resources
 
 ---
 
@@ -143,7 +117,7 @@ After completing this tutorial, you will:
    ```
 
 2. **Read the course**
-   - Start with [`00-introduction.md`](00-introduction.md), then read the chapter files in order
+   - Start with the [Math Symbols Quick Reference](appendix-math-symbols-quick-reference.md), then read [Chapter 0](chapter-00-what-are-transformers.md) and follow the chapters in order
    - Grab paper and pencil to follow along with calculations
    - Take your time—understanding is more important than speed!
 
@@ -515,30 +489,31 @@ Contributors will be recognized in several ways:
 ```
 Building_a_Transformer/
 ├── README.md
-├── 00-introduction.md
-├── chapter-00-grand-vision.md
-├── chapter-01-building-our-vocabulary.md
-├── chapter-02-tokenization.md
-├── chapter-03-embeddings.md
-├── chapter-04-positional-encoding.md
-├── chapter-05-multi-head-self-attention.md
-├── chapter-06-dropout.md
-├── chapter-07-feed-forward-network.md
-├── chapter-08-residual-connections-layer-normalization.md
-├── chapter-09-stacking-transformer-blocks.md
-├── chapter-10-output-head.md
-├── chapter-11-training-the-transformer.md
-├── chapter-12-causal-masking.md
-├── chapter-13-inference.md
-├── chapter-14-all-the-hyperparameters.md
-├── chapter-15-additional-techniques.md
+├── appendix-math-symbols-quick-reference.md
+├── chapter-00-what-are-transformers.md          # NEW: merged intro + grand vision
+├── chapter-01-the-complete-pipeline.md          # NEW: bird's-eye view of the full pipeline
+├── chapter-02-building-our-vocabulary.md
+├── chapter-03-tokenization.md
+├── chapter-04-embeddings.md
+├── chapter-05-positional-encoding.md
+├── chapter-06-multi-head-self-attention.md
+├── chapter-07-causal-masking.md                 # MOVED UP from old ch12
+├── chapter-08-feed-forward-network.md
+├── chapter-09-residual-connections-layer-normalization.md
+├── chapter-10-dropout.md                        # MOVED DOWN from old ch6
+├── chapter-11-stacking-transformer-blocks.md
+├── chapter-12-output-head.md
+├── chapter-13-training-the-transformer.md
+├── chapter-14-inference.md
+├── chapter-15-all-the-hyperparameters.md
 ├── chapter-16-common-training-problems-solutions.md
-├── chapter-17-putting-it-all-together.md
-├── chapter-18-from-language-model-to-chatgpt.md
-├── chapter-19-three-transformer-architectures.md
-├── chapter-20-quick-quizzes.md
-├── chapter-21-going-further.md
-└── appendix-math-symbols-quick-reference.md
+├── chapter-17-additional-techniques.md
+├── chapter-18-putting-it-all-together.md
+├── chapter-19-from-language-model-to-chatgpt.md
+├── chapter-20-three-transformer-architectures.md
+├── chapter-21-quick-quizzes.md
+├── chapter-22-going-further.md
+└── website/
 ```
 
 ### Learning Resources for Contributors
@@ -548,7 +523,7 @@ Want to contribute but need to learn more first?
 - **Git & GitHub:** [GitHub Docs](https://docs.github.com/)
 - **Markdown:** [Markdown Guide](https://www.markdownguide.org/)
 - **LaTeX Math:** [LaTeX Math Symbols](https://www.overleaf.com/learn/latex/List_of_Greek_letters_and_math_symbols)
-- **Transformers:** Start with [`00-introduction.md`](00-introduction.md), then read the chapter files in order
+- **Transformers:** Start with [`chapter-00-what-are-transformers.md`](chapter-00-what-are-transformers.md), then read the chapter files in order
 
 ### Review Process
 

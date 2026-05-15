@@ -120,4 +120,4 @@ By the end, you'll understand the core operations inside a GPT-style transformer
 
 ---
 
-**Course navigation:** [Previous: Course Presentation](README.md) | [Next: Introduction - What Are Transformers Really?](00-introduction.md)
+**Course navigation:** [Previous: Course Presentation](README.md) | [Next: Chapter 0 - What Are Transformers?](chapter-00-what-are-transformers.md)

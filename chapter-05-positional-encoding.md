@@ -1,4 +1,42 @@
-## Chapter 4: Positional Encoding (Teaching Word Order)
+## Chapter 5: Positional Encoding (Teaching Word Order)
+
+Embeddings tell the transformer *what* each word means, but not *where* it appears. Because transformers process every word in parallel — all at once, not one-by-one — they are completely blind to word order unless we explicitly inject that information. This chapter tackles that problem head-on: we'll try three naive approaches, watch them fail, and then arrive at the elegant sinusoidal solution used in the original "Attention Is All You Need" paper.
+
+### What You'll Learn
+
+- Why parallel processing makes transformers "order-blind"
+- Three failed attempts at encoding position (and why each fails)
+- How sine and cosine waves create bounded, unique position fingerprints
+- The full positional encoding formula, broken down piece by piece
+- How position encodings are added to embeddings and frozen during training
+
+### Building on Previous Chapters
+
+In **Chapter 4 — Embeddings**, we converted `"I love pizza"` from token IDs `[123, 567, 999]` into a $3 \times 6$ matrix where each row is a 6-dimensional meaning vector. That matrix is our starting point here. We'll *add* position information to it so the model knows word order.
+
+### Where We Are in the Pipeline
+
+```
+Input Text
+    ↓
+    Vocabulary (Ch. 2)
+    ↓
+    Tokenization (Ch. 3)
+    ↓
+    Embeddings (Ch. 4)
+    ↓
+┌──────────────────────────────────┐
+│  POSITIONAL ENCODING (Chapter 5) │  ◄── YOU ARE HERE
+└─────────────┬────────────────────┘
+              ↓
+    Self-Attention (Ch. 6)
+              ↓
+        ... more layers ...
+              ↓
+          Output
+```
+
+---
 
 ## Part 1: Understanding the Core Problem
 
@@ -22,13 +60,13 @@ Step 1: Look at ALL words simultaneously → understand all at once
 Time: 1 step (everything together)
 ```
 
-The transformer sees all three words at the same instant! This is called **parallel processing**, and it's WHY transformers are so fast! 🚀
+The transformer sees all three words at the same instant! This is called **parallel processing**, and it's WHY transformers are so fast!
 
 But this speed creates a massive problem...
 
 ### The Problem: Order Blindness
 
-Remember from Chapter 3, we converted our sentence to embeddings. **Important reminder: these numbers are currently RANDOM!** We initialized them randomly, and they don't mean anything yet. After training, they'll learn to represent word meanings, but right now they're just random starting points.
+Remember from Chapter 4, we converted our sentence to embeddings. **Important reminder: these numbers are currently RANDOM!** We initialized them randomly, and they don't mean anything yet. After training, they'll learn to represent word meanings, but right now they're just random starting points.
 
 ```
 "I":     [0.01, -0.20, 0.30, 0.15, -0.05, 0.11]  ← Random numbers (for now)
@@ -86,7 +124,7 @@ Same exact words, but completely opposite meanings! Order is EVERYTHING.
 - "Are you going?" (also a question, but different emphasis)
 - "Going you are?" ✗ (gibberish)
 
-Without position information, the transformer would think all of these are the same because they contain the same words! 😱
+Without position information, the transformer would think all of these are the same because they contain the same words!
 
 ### What We Need: The Requirements
 
@@ -973,7 +1011,7 @@ The original Transformer paper chose **10,000** as a base number. Why?
 - If we used 100: The slow wave completes a cycle every ~628 positions (100 × 2π ≈ 628)
 - Using 10,000: The slow wave completes a cycle every ~62,800 positions!
 
-This means even in a document with 10,000 words, our slowest wave is still providing unique position information! 🎯
+This means even in a document with 10,000 words, our slowest wave is still providing unique position information!
 
 The choice of 10,000 is somewhat arbitrary—researchers found it works well. You could use 5,000 or 20,000, but 10,000 has become the standard.
 
@@ -1251,7 +1289,7 @@ Try picking any two rows — they're always different. That's how the model know
 
 Now comes the crucial part: we need to COMBINE the position information with the word meaning.
 
-**Recall from Chapter 3**, our word embeddings are:
+**Recall from Chapter 4**, our word embeddings are:
 ```
 "I":     [0.01, -0.20, 0.30, 0.15, -0.05, 0.11]
 "love":  [-0.40, 0.60, 0.00, 0.25, 0.90, -0.30]
@@ -1542,4 +1580,20 @@ This is the insight that makes sinusoidal encodings not just "working in practic
 
 ---
 
-**Course navigation:** [Previous: Chapter 3 - Embeddings](chapter-03-embeddings.md) | [Next: Chapter 5 - Multi-Head Self-Attention](chapter-05-multi-head-self-attention.md)
+### Chapter Summary
+
+- Transformers process words **in parallel**, making them blind to word order without explicit position signals.
+- **Attempt #1** (raw integers) overwhelms embeddings with unbounded values.
+- **Attempt #2** (normalized 0–1) makes "adjacent" mean different distances for different sentence lengths.
+- **Attempt #3** (multi-scale multipliers) still grows unbounded for long sequences.
+- The **sinusoidal solution** uses $\sin$ and $\cos$ at exponentially-spaced frequencies to produce **bounded** (−1 to +1), **unique**, **multi-scale** position fingerprints.
+- Position encodings are **added** to word embeddings and **frozen** during training — only the embeddings learn.
+- The result is a position-aware matrix $\mathbf{X}_{\text{pos}}$ of shape `[seq_len × d_model]` ready for the attention layer.
+
+### What's Next?
+
+Each word now knows *what it means* and *where it sits* in the sentence. But so far every word lives in isolation — "pizza" doesn't yet know that "love" is directed at it. In **Chapter 6: Multi-Head Self-Attention**, the transformer finally lets words *talk to each other*. The attention mechanism will let every word look at every other word and decide how much to "pay attention" to it, enabling the model to understand relationships like subject-verb-object.
+
+---
+
+**Course navigation:** [Previous: Chapter 4 - Embeddings](chapter-04-embeddings.md) | [Next: Chapter 6 - Multi-Head Self-Attention](chapter-06-multi-head-self-attention.md)

@@ -1,8 +1,46 @@
-## Chapter 18: From Language Model to ChatGPT (The Three Training Stages)
+## Chapter 19: From Language Model to ChatGPT (The Three Training Stages)
+
+You've built a transformer, trained it, and traced data through the full pipeline. But there's a crucial piece of the real-world story we haven't covered yet: how does a language model that just predicts next words become a helpful assistant like ChatGPT? This chapter reveals the three-stage training process that bridges that gap.
+
+### What You'll Learn
+
+By the end of this chapter, you'll understand:
+- Why ChatGPT ≠ GPT-3 (what happened between them)
+- The **three-stage training process**: pre-training → instruction tuning → RLHF
+- What **reinforcement learning from human feedback** (RLHF) actually does
+- **Why 99% of ML engineers do fine-tuning, not pre-training** (cost and practicality)
+- How to build practical AI applications without $10M budgets
+
+### Building on Previous Chapters
+
+In **Chapter 13**, we learned how to train a transformer from scratch. But here's what we didn't tell you: **You'll almost never train from scratch!**
+
+This chapter reveals how modern AI actually works in practice:
+- Big labs (OpenAI, Google, Meta) pre-train once ($10M)
+- Everyone else fine-tunes those models ($100-$10K)
+- Production systems add alignment (RLHF) for safety
+
+### The Three-Stage Mental Model
+
+```
+Stage 1: PRE-TRAINING (Done by big labs)
+    Massive text corpus → predict next token → base language model
+    Cost: $4-12M | Who: OpenAI, Google, Meta | Frequency: Once
+            ↓
+Stage 2: FINE-TUNING (What you'll actually do)
+    Domain-specific data → adapt base model → specialized model
+    Cost: $100-$10K | Who: You! | Frequency: Per use case
+            ↓
+Stage 3: ALIGNMENT / RLHF (For production assistants)
+    Human preferences → reward model → helpful assistant
+    Cost: $10K-$100K | Who: Product teams | Frequency: Per assistant
+```
+
+---
 
 ### The Critical Missing Piece
 
-**You now understand how to train a transformer** (Chapter 11), but there's something crucial we haven't told you yet:
+**You now understand how to train a transformer** (Chapter 13), but there's something crucial we haven't told you yet:
 
 **You DON'T train a ChatGPT from scratch for every task!**
 
@@ -499,6 +537,50 @@ Let's trace how ChatGPT was actually made:
 
 **This democratizes AI!** Anyone with a laptop and some domain data can build powerful AI systems. You don't need Google-scale resources!
 
+### Chapter Summary
+
+**Key Concepts:**
+- **Pre-training**: Train on ALL internet text once ($4-12M, done by big labs)
+- **Fine-tuning**: Adapt pre-trained model to specific task ($100-$10K, what you'll do)
+- **Instruction tuning**: Teach model to follow instructions (10K-100K examples)
+- **RLHF**: Align with human preferences using reward model and RL
+- **Three stages ≠ three separate models**: Same model, three training phases
+
+**Remember:**
+- **You will fine-tune, not pre-train** (1000× cheaper, faster, better)
+- ChatGPT = GPT-3 + instruction tuning + RLHF (not magic, just clever training)
+- 99% of ML jobs involve fine-tuning existing models
+- Pre-trained models are like free college education - foundation is given!
+
+**Cost Comparison (Critical!):**
+```
+Pre-training:  $4-12M, months on 1000s of GPUs  ← Big labs only
+Fine-tuning:   $100-$10K, days on 1-4 GPUs      ← You'll do this
+Inference:     $0.01 per 1000 tokens            ← End users
+```
+
+**Practical Takeaway:**
+Modern AI is democratized! You don't need millions of dollars to build powerful AI systems. Download a pre-trained model (free), fine-tune on your data ($100-$1000), and deploy. This is how most real-world AI is built.
+
+**What You've Mastered:**
+- Transformer architecture (Chapters 4-12)
+- Training mechanics (Chapter 13)
+- Inference and generation (Chapter 14)
+- Hyperparameters and optimization (Chapters 15 and 17)
+- Troubleshooting (Chapter 16)
+- Complete pipeline (Chapter 18)
+- Production deployment strategy (This chapter)
+
+**You now understand transformers from first principles to production deployment!**
+
+### What's Next?
+
+- Chapter 20: Different transformer architectures (encoder-decoder vs decoder-only)
+- Practice: Fine-tune a model on your own data
+- Build: Create a real application using what you've learned
+
+**Congratulations!** You've completed the core transformer course. You now have the knowledge to understand, implement, train, and deploy transformer models. The remaining chapters cover advanced architectures and practical extensions.
+
 ---
 
-**Course navigation:** [Previous: Chapter 17 - Putting It All Together](chapter-17-putting-it-all-together.md) | [Next: Chapter 19 - Three Transformer Architectures](chapter-19-three-transformer-architectures.md)
+**Course navigation:** [Previous: Chapter 18 - Putting It All Together](chapter-18-putting-it-all-together.md) | [Next: Chapter 20 - Three Transformer Architectures](chapter-20-three-transformer-architectures.md)

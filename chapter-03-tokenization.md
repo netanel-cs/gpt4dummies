@@ -1,4 +1,41 @@
-## Chapter 2: Tokenization (Chopping Text into Pieces)
+## Chapter 3: Tokenization (Chopping Text into Pieces)
+
+With our 50,000-token vocabulary in hand, we now face a practical question: how do we convert *any* piece of text — including words we've never seen — into a sequence of token IDs? This chapter introduces **Byte-Pair Encoding (BPE)**, the algorithm that builds the vocabulary and splits text into known pieces. It's the bridge between raw human language and the numeric world the transformer lives in.
+
+### What You'll Learn
+
+- How to look up known words in the vocabulary
+- What happens when a word *isn't* in the dictionary
+- How BPE builds a vocabulary by repeatedly merging the most common character pairs
+- Why the tokenization result is deterministic and perfectly reversible
+
+### Building on Previous Chapters
+
+In **Chapter 2 — Building Our Vocabulary**, we created a dictionary of 50,000 tokens and assigned each one a unique ID (e.g., "pizza" → 999). But we only showed the *finished* dictionary — we didn't explain how it was built or how unknown words are handled. This chapter fills both gaps.
+
+### Where We Are in the Pipeline
+
+```
+Input Text
+    ↓
+    Vocabulary (Ch. 2)
+    ↓
+┌────────────────────────────┐
+│  TOKENIZATION (Chapter 3)  │  ◄── YOU ARE HERE
+└─────────────┬──────────────┘
+              ↓
+       Embeddings (Ch. 4)
+              ↓
+  Positional Encoding (Ch. 5)
+              ↓
+    Self-Attention (Ch. 6)
+              ↓
+        ... more layers ...
+              ↓
+          Output
+```
+
+---
 
 ### Understanding the Problem
 
@@ -89,4 +126,18 @@ Word level:      "the", "pizza", "love"
 
 ---
 
-**Course navigation:** [Previous: Chapter 1 - Building Our Vocabulary](chapter-01-building-our-vocabulary.md) | [Next: Chapter 3 - Embeddings](chapter-03-embeddings.md)
+### Chapter Summary
+
+- Known words are looked up directly in the vocabulary: `"I love pizza"` → `[123, 567, 999]`.
+- Unknown words are split into the largest known sub-pieces using **Byte-Pair Encoding (BPE)**.
+- BPE *builds* the vocabulary by starting from individual characters and repeatedly merging the most frequent pair until the target size (50,000) is reached.
+- The result is a hierarchy: single characters → common subwords → full words.
+- Tokenization is **deterministic** (same input → same output) and **reversible** (tokens → original text).
+
+### What's Next?
+
+We now have a clean sequence of token IDs — for example, `[123, 567, 999]` for "I love pizza." But each ID is just a single integer; it tells the computer *which* word, not *what it means*. How do we give these bare numbers a rich representation of meaning? In **Chapter 4: Embeddings**, we'll convert each token ID into a vector of multiple numbers, where each number captures a different learned property of the word's meaning.
+
+---
+
+**Course navigation:** [Previous: Chapter 2 - Building Our Vocabulary](chapter-02-building-our-vocabulary.md) | [Next: Chapter 4 - Embeddings](chapter-04-embeddings.md)

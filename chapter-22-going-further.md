@@ -1,6 +1,22 @@
-## Chapter 21: Going Further
+## Chapter 22: Going Further
 
-### You Did It! 🎉
+This is the final chapter of the course. It celebrates how far you've come, puts your knowledge in perspective against real-world models, and gives you a roadmap of resources and next steps for continuing your transformer journey.
+
+### What You'll Learn
+
+By the end of this chapter, you'll understand:
+- How the toy model you studied compares to production-scale transformers
+- What **emergent abilities** appear as models scale up
+- Concrete **next steps** for coding, reading papers, and building projects
+- The best **resources** for deepening your understanding
+
+### Building on Previous Chapters
+
+Every chapter in this course has built toward this moment. You now have a complete mental model of transformers—from word embeddings (Chapter 4) through attention (Chapter 6), training (Chapter 13), inference (Chapter 14), and all the way to production deployment (Chapter 19) and architectural variants (Chapter 20). This chapter helps you take that knowledge into the real world.
+
+---
+
+### You Did It!
 
 **Take a moment to appreciate what you've accomplished!**
 
@@ -40,7 +56,7 @@ You started this journey knowing transformers were "some AI thing." Now you unde
 - Technical AI Content Creator
 - ... and many more!
 
-**You've taken a massive step toward a rewarding career in AI!** 🚀
+**You've taken a massive step toward a rewarding career in AI!**
 
 ### Next Steps
 
@@ -153,8 +169,21 @@ The transformer revolution started in 2017. By 2025, it powers:
 - AlphaFold (protein folding)
 - And much more...
 
-**You're now part of the AI generation. What will you build?** 🚀
+**You're now part of the AI generation. What will you build?**
+
+### Chapter Summary
+
+**Key Concepts:**
+- Your toy transformer and GPT-3 share the same core architecture—the difference is scale
+- Emergent abilities appear as models grow: basic patterns → coherent text → reasoning
+- The same math (matrix multiplication, attention, gradient descent) powers all of it
+- Decoder-only is the foundation; encoder-only and encoder-decoder are minor variations
+
+**Remember:**
+- You understand transformers from first principles—that puts you ahead of most people
+- Code it, read papers, fine-tune models, and build real projects to deepen your skills
+- The field moves fast, but the fundamentals you learned here remain stable
 
 ---
 
-**Course navigation:** [Previous: Chapter 20 - Quick Quizzes](chapter-20-quick-quizzes.md)
+**Course navigation:** [Previous: Chapter 21 - Quick Quizzes](chapter-21-quick-quizzes.md)

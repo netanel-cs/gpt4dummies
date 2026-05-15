@@ -1,4 +1,19 @@
-## Chapter 20: Quick Quizzes (Test Yourself!)
+## Chapter 21: Quick Quizzes (Test Yourself!)
+
+You've journeyed through the entire transformer architecture—from embeddings to ChatGPT. This chapter is your self-assessment checkpoint: fifteen questions that cover every major concept in the course. Use them to confirm what you've internalized and to spot any topics worth revisiting.
+
+### What You'll Learn
+
+By the end of this chapter, you'll be able to:
+- **Verify** your understanding of every core transformer concept
+- **Identify gaps** in your knowledge for targeted review
+- **Articulate** key design decisions in your own words
+
+### Building on Previous Chapters
+
+These questions span the full course: embeddings (Chapter 4), positional encoding (Chapter 5), attention (Chapter 6), causal masking (Chapter 7), feed-forward networks (Chapter 8), residual connections (Chapter 9), dropout (Chapter 10), stacking (Chapter 11), the output head (Chapter 12), training (Chapter 13), inference (Chapter 14), hyperparameters (Chapter 15), troubleshooting (Chapter 16), advanced techniques (Chapter 17), the complete pipeline (Chapter 18), pre-training and fine-tuning (Chapter 19), and the three architectures (Chapter 20).
+
+---
 
 ### Quick Check
 
@@ -49,4 +64,14 @@
 
 ---
 
-**Course navigation:** [Previous: Chapter 19 - Three Transformer Architectures](chapter-19-three-transformer-architectures.md) | [Next: Chapter 21 - Going Further](chapter-21-going-further.md)
+### Chapter Summary
+
+These fifteen questions cover the core ideas of the entire course. If you can answer each one confidently in your own words, you have a solid understanding of transformer architecture, training, inference, and deployment.
+
+### What's Next?
+
+Head to Chapter 22 for recommended resources, next steps, and ideas for where to take your transformer knowledge from here!
+
+---
+
+**Course navigation:** [Previous: Chapter 20 - Three Transformer Architectures](chapter-20-three-transformer-architectures.md) | [Next: Chapter 22 - Going Further](chapter-22-going-further.md)

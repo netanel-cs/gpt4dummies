@@ -1,4 +1,47 @@
-## Chapter 15: Additional Techniques
+## Chapter 17: Additional Techniques
+
+---
+
+⚠️ **ADVANCED CHAPTER NOTICE** ⚠️
+
+This chapter covers advanced optimization techniques used in production systems. These are important for large-scale training but **not essential for understanding transformers**.
+
+**Recommendation:** Skip this chapter on your first read and come back later when you're implementing your own training pipeline.
+
+**What you'll find here:**
+- Gradient accumulation (simulate large batch sizes)
+- Mixed precision training (FP16/FP32)
+- Gradient checkpointing (trade compute for memory)
+- Weight initialization strategies
+
+**Prerequisites:** Solid understanding of gradients, backpropagation, and training dynamics from Chapter 13.
+
+---
+
+With training fundamentals (Chapter 13), hyperparameters (Chapter 15), and troubleshooting (Chapter 16) under your belt, this chapter rounds out the training story with production-grade optimizations. These techniques won't change what your model learns, but they'll let you train bigger models faster and with less hardware.
+
+### What You'll Learn
+
+By the end of this chapter, you'll understand:
+- How **gradient accumulation** simulates large batch sizes with limited memory
+- What **mixed precision training** (FP16/FP32) is and why it's 2× faster
+- How **gradient checkpointing** trades compute for memory
+- Proper **weight initialization** strategies (Xavier/Glorot)
+
+### Building on Previous Chapters
+
+In **Chapter 13**, we learned the core training loop: forward pass, loss computation, backpropagation, weight updates. These techniques optimize that loop for production use.
+
+### When You Need These Techniques
+
+- **Gradient accumulation**: Your GPU can't fit desired batch size
+- **Mixed precision**: You want 2× speedup and have modern GPUs (with FP16 support)
+- **Gradient checkpointing**: Training very large models (96+ layers) with limited memory
+- **Weight initialization**: Always important, but usually handled automatically by frameworks
+
+---
+
+## Chapter 17: Additional Techniques
 
 ### Gradient Accumulation
 
@@ -168,6 +211,29 @@ $\sigma = \sqrt{\frac{2}{6+24}} = \sqrt{0.0667} = 0.258$
 
 **Bias initialization:** Always zeros
 
+### Chapter Summary
+
+**Key Concepts:**
+- **Gradient accumulation**: Simulate batch_size=32 by accumulating over 4×8 mini-batches
+- **Mixed precision (FP16/FP32)**: 2× faster, 2× less memory, requires loss scaling
+- **Gradient checkpointing**: Recompute activations during backward pass (save memory, use more compute)
+- **Xavier initialization**: σ = √(2/(d_in + d_out)) keeps signal strength stable
+
+**Remember:**
+- These are production optimizations, not core concepts
+- Gradient accumulation = mathematically equivalent to large batch
+- Mixed precision needs loss scaling to prevent underflow
+- Modern frameworks (PyTorch, TensorFlow) handle most of this automatically
+
+**When to use:**
+- Limited GPU memory → gradient accumulation or checkpointing
+- Modern GPU (Volta, Ampere, Ada) → mixed precision
+- Production training at scale → all of the above
+
+### What's Next?
+
+Now that we've covered training configuration, troubleshooting, and advanced techniques, let's see everything working together—Chapter 18 traces a complete example from raw text through every transformer component to a final prediction, with real numbers at each step.
+
 ---
 
-**Course navigation:** [Previous: Chapter 14 - All the Hyperparameters](chapter-14-all-the-hyperparameters.md) | [Next: Chapter 16 - Common Training Problems & Solutions](chapter-16-common-training-problems-solutions.md)
+**Course navigation:** [Previous: Chapter 16 - Common Training Problems & Solutions](chapter-16-common-training-problems-solutions.md) | [Next: Chapter 18 - Putting It All Together](chapter-18-putting-it-all-together.md)

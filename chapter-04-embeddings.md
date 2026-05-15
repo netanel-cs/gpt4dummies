@@ -1,4 +1,42 @@
-## Chapter 3: Embeddings (Giving Numbers Meaning)
+## Chapter 4: Embeddings (Giving Numbers Meaning)
+
+Tokenization gave us a sequence of integer IDs, but a single number can't capture the richness of a word's meaning. This chapter introduces **embeddings** — the technique of representing each token as a vector of many numbers, where each number encodes a different learned property. Embeddings are the foundation every later layer builds on: attention, feed-forward networks, and the output head all operate on these vectors.
+
+### What You'll Learn
+
+- Why a single token ID is not enough to represent meaning
+- How vectors and matrices work (a quick math refresher)
+- What an embedding table is and how lookups work
+- What $d_{\text{model}}$ means and why more dimensions = richer meaning
+- How random initial embeddings become meaningful through training
+
+### Building on Previous Chapters
+
+In **Chapter 3 — Tokenization**, we converted `"I love pizza"` into the token-ID sequence `[123, 567, 999]`. Each ID tells the computer *which* token it is, but nothing about *what it means*. This chapter replaces those bare IDs with rich, multi-dimensional vectors.
+
+### Where We Are in the Pipeline
+
+```
+Input Text
+    ↓
+    Vocabulary (Ch. 2)
+    ↓
+    Tokenization (Ch. 3)
+    ↓
+┌──────────────────────────┐
+│  EMBEDDINGS (Chapter 4)  │  ◄── YOU ARE HERE
+└─────────────┬────────────┘
+              ↓
+  Positional Encoding (Ch. 5)
+              ↓
+    Self-Attention (Ch. 6)
+              ↓
+        ... more layers ...
+              ↓
+          Output
+```
+
+---
 
 ### The Problem: One Number Isn't Enough
 
@@ -355,7 +393,7 @@ Same with word meanings! More dimensions = richer, more nuanced understanding.
 
 **The slightly longer answer:** Imagine you're learning to bake. First attempt, your cake is terrible (random guesses). Someone tastes it and says "too sweet, needs more flour." You adjust. Next attempt is better. After hundreds of cakes, you've perfected the recipe. The embedding numbers work the same way—they get adjusted based on feedback until they're "perfect" for predicting the next word.
 
-**Don't worry about the details yet!** We'll dive deep into exactly HOW this learning process works in **Chapter 11: Training the Transformer**. For now, just understand:
+**Don't worry about the details yet!** We'll dive deep into exactly HOW this learning process works in **Chapter 13: Training the Transformer**. For now, just understand:
 - Embeddings START random (meaningless numbers)
 - Training ADJUSTS them based on prediction errors  
 - After training, they CAPTURE meaning (similar words = similar vectors)
@@ -370,4 +408,19 @@ This is the magic of machine learning—meaningful structure emerges from random
 
 ---
 
-**Course navigation:** [Previous: Chapter 2 - Tokenization](chapter-02-tokenization.md) | [Next: Chapter 4 - Positional Encoding](chapter-04-positional-encoding.md)
+### Chapter Summary
+
+- Each token ID is replaced by a **vector** of $d_{\text{model}}$ numbers (6 in our tutorial, 12,288 in GPT-3).
+- The embedding table is a matrix of shape `[vocab_size × d_model]` — one row per token.
+- Lookup is instant: token 999 → grab row 999 from the table.
+- Embeddings start **random** and become meaningful through training.
+- After training, similar words have similar vectors (e.g., "pizza" ≈ "pasta").
+- The output of this chapter is a matrix $\mathbf{X}$ of shape `[sequence_length × d_model]` — one row per word in the sentence.
+
+### What's Next?
+
+We now have a $3 \times 6$ matrix where each row captures a word's *meaning*. But there's a critical piece missing: the transformer processes all words **in parallel**, so it has no idea that "I" comes before "love" which comes before "pizza." Word order matters enormously — "the dog bit the man" is very different from "the man bit the dog"! In **Chapter 5: Positional Encoding**, we'll inject position information into our embeddings so the model knows *where* each word sits in the sentence.
+
+---
+
+**Course navigation:** [Previous: Chapter 3 - Tokenization](chapter-03-tokenization.md) | [Next: Chapter 5 - Positional Encoding](chapter-05-positional-encoding.md)
